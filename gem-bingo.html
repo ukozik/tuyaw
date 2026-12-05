@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TUYAW BINGO - Gem Puzzle</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050309;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{
+ padding:18px;background:#10091b;
+ border-bottom:1px solid #a34cff;
+}
+h1{margin:0;color:#d4a0ff;text-shadow:0 0 15px #a020f0}
+header p{color:#aaa;margin:6px 0 0}
+main{max-width:480px;margin:auto;padding:14px}
+.stats{display:flex;gap:7px;margin:14px 0}
+.stat{
+ flex:1;padding:10px 3px;background:#171020;
+ border:1px solid #7839a8;border-radius:10px;
+ font-size:12px;color:#bbb;
+}
+.stat strong{display:block;color:#e3c4ff;font-size:19px;margin-top:5px}
+#goal{color:#d7a4ff;font-weight:bold;margin:12px}
+#board{
+ display:grid;grid-template-columns:repeat(8,1fr);
+ gap:4px;padding:7px;background:#160d20;
+ border:2px solid #963dff;border-radius:13px;
+ box-shadow:0 0 22px #6422a0;
+ touch-action:manipulation;
+}
+.gem{
+ aspect-ratio:1;border:1px solid #ffffff25;
+ border-radius:9px;background:#281b35;
+ font-size:clamp(19px,6vw,29px);
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;user-select:none;
+ box-shadow:inset 0 0 8px #ffffff12;
+}
+.gem.selected{
+ outline:3px solid #fff;
+ box-shadow:0 0 15px #d49aff;
+ transform:scale(.92);
+}
+.gem:active{transform:scale(.9)}
+#message{min-height:40px;color:#d8b5ff;padding:12px 4px}
+button.action{
+ background:linear-gradient(135deg,#6723a5,#a33cff);
+ color:white;border:0;border-radius:10px;
+ padding:13px 20px;font-weight:bold;margin:5px;
+}
+.note{color:#999;font-size:12px;line-height:1.5}
+#levelup{font-size:18px;color:#d4a0ff;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+ <h1>💎 TUYAW BINGO</h1>
+ <p>THE NEON GEM CHALLENGE</p>
+</header>
+<main>
+ <h2>GEM MATCH</h2>
+ <div class="stats">
+  <div class="stat">LEVEL<strong id="level">1</strong></div>
+  <div class="stat">SCORE<strong id="score">0</strong></div>
+  <div class="stat">MOVES<strong id="moves">25</strong></div>
+ </div>
+ <div id="goal">TARGET: 500 POINTS</div>
+ <div id="board"></div>
+ <div id="message">Match 3 or more identical gems!</div>
+ <div id="levelup"></div>
+ <button class="action" onclick="startLevel()">RESTART LEVEL</button>
+ <button class="action" onclick="location.href='index.html'">BACK TO HUB</button>
+ <p class="note">Tap one gem, then tap an adjacent gem to swap.<br>
+ Match 4 or more for bonus points!</p>
+</main>
+
+<script>
+const symbols=["💎","🔮","❤️","🟣","🟢","⭐"];
+const SIZE=8;
+let board=[];
+let selected=null;
+let level=1;
+let score=0;
+let moves=25;
+let target=500;
+let busy=false;
+let finished=false;
+
+const el=id=>document.getElementById(id);
+const randomGem=()=>Math.floor(Math.random()*symbols.length);
+
+function startLevel(){
+ score=0;
+ moves=Math.max(15,25-Math.floor((level-1)/10));
+ target=500+(level-1)*250;
+ selected=null;busy=false;finished=false;
+ board=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   let gem;
+   do{
+    gem=randomGem();
+   }while(
+    (c>=2&&board[r][c-1]===gem&&board[r][c-2]===gem)||
+    (r>=2&&board[r-1][c]===gem&&board[r-2][c]===gem)
+   );
+   board[r][c]=gem;
+  }
+ }
+ el("levelup").textContent="";
+ el("message").textContent="Match 3 or more identical gems!";
+ render();
+}
+
+function render(){
+ el("level").textContent=level;
+ el("score").textContent=score;
+ el("moves").textContent=moves;
+ el("goal").textContent="TARGET: "+target+" POINTS";
+ const root=el("board");
+ root.innerHTML="";
+ for(let r=0;r<SIZE;r++){
+  for(let c=0;c<SIZE;c++){
+   const cell=document.createElement("button");
+   cell.className="gem";
+   cell.type="button";
+   cell.textContent=symbols[board[r][c]];
+   if(selected&&selected.r===r&&selected.c===c)
+    cell.classList.add("selected");
+   cell.setAttribute("aria-label","Gem");
+   cell.onclick=()=>tap(r,c);
+   root.appendChild(cell);
+  }
+ }
+}
+
+function tap(r,c){
+ if(busy||finished)return;
+ if(!selected){
+  selected={r,c};render();return;
+ }
+ const old=selected;
+ if(old.r===r&&old.c===c){
+  selected=null;render();return;
+ }
+ if(Math.abs(old.r-r)+Math.abs(old.c-c)!==1){
+  selected={r,c};render();return;
+ }
+ selected=null;
+ swap(old.r,old.c,r,c);
+}
+
+function swap(r1,c1,r2,c2){
+ [board[r1][c1],board[r2][c2]]=
+ [board[r2][c2],board[r1][c1]];
+ const matches=findMatches();
+ if(matches.size===0){
+  [board[r1][c1],board[r2][c2]]=
+  [board[r2][c2],board[r1][c1]];
+  el("message").textContent="No match! Try another move.";
+  render();return;
+ }
+ moves--;
+ busy=true;
+ render();
+ setTimeout(()=>resolveMatches(),180);
+}
+
+function findMatches(){
+ const found=new Set();
+ for(let r=0;r<SIZE;r++){
+  let start=0;
+  for(let c=1;c<=SIZE;c++){
+   if(c<SIZE&&board[r][c]===board[r][start])continue;
+   if(c-start>=3){
+    for(let k=start;k<c;k++)found.add(r+","+k);
+   }
+   start=c;
+  }
+ }
+ for(let c=0;c<SIZE;c++){
+  let start=0;
+  for(let r=1;r<=SIZE;r++){
+   if(r<SIZE&&board[r][c]===board[start][c])continue;
+   if(r-start>=3){
+    for(let k=start;k<r;k++)found.add(k+","+c);
+   }
+   start=r;
+  }
+ }
+ return found;
+}
+
+function resolveMatches(){
+ let matches=findMatches();
+ if(matches.size===0){
+  busy=false;
+  checkGame();
+  return;
+ }
+ score+=matches.size*50;
+ if(matches.size>=4)score+=150;
+ if(matches.size>=5)score+=250;
+ el("message").textContent=
+  matches.size>=5?"MEGA GEM COMBO! ✨":
+  matches.size>=4?"SUPER MATCH! 💥":"NICE MATCH! 💎";
+ for(const pos of matches){
+  const [r,c]=pos.split(",").map(Number);
+  board[r][c]=-1;
+ }
+ for(let c=0;c<SIZE;c++){
+  let gems=[];
+  for(let r=SIZE-1;r>=0;r--){
+   if(board[r][c]!==-1)gems.push(board[r][c]);
+  }
+  while(gems.length<SIZE)gems.push(randomGem());
+  for(let r=SIZE-1;r>=0;r--){
+   board[r][c]=gems[SIZE-1-r];
+  }
+ }
+ render();
+ setTimeout(resolveMatches,250);
+}
+
+function checkGame(){
+ if(score>=target){
+  finished=true;
+  el("message").textContent="LEVEL COMPLETE! 🏆";
+  el("levelup").textContent="🎉 NEXT LEVEL UNLOCKED!";
+  return;
+ }
+ if(moves<=0){
+  finished=true;
+  el("message").textContent="OUT OF MOVES! Try again.";
+  return;
+ }
+ busy=false;
+ render();
+}
+
+function nextLevel(){
+ level++;
+ startLevel();
+}
+
+el("levelup").addEventListener("click",()=>{
+ if(finished&&score>=target)nextLevel();
+});
+el("message").addEventListener("click",()=>{
+ if(finished&&score>=target)nextLevel();
+});
+startLevel();
+</script>
+</body>
+</html>
