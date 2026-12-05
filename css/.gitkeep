@@ -1,1 +1,62 @@
 
+/* TUYAW - BLACK PURPLE NEON THEME */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+.topbar {
+  background: #080808;
+  border-bottom: 1px solid #8b35d6;
+}
+
+.stat-card,
+.game-card {
+  background: #111111;
+  border: 1px solid #8b35d6;
+  box-shadow: 0 0 12px #8b35d633;
+}
+
+.game-card button,
+.primary-btn {
+  background: linear-gradient(90deg, #7615c9, #b44cff);
+  color: white;
+  box-shadow: 0 0 15px #a855f766;
+}
+
+.hero h1 span {
+  color: #b44cff;
+}
+
+.logo {
+  color: #b44cff;
+}
+
+.bottom-nav {
+  background: #080808;
+  border-top: 1px solid #8b35d6;
+}
+
+.bottom-nav .active {
+  color: #b44cff;
+}
+
+.leaderboard {
+  background: #111111;
+  border: 1px solid #8b35d6;
+}
+
+.toast {
+  background: #111111;
+  border: 1px solid #a855f7;
+}
