@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>TUYAW - Game Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">🎮 TUYAW</div>
+  <button class="profile-btn" onclick="showMessage('Player profile coming soon!')">👤 Profile</button>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="tagline">YOUR GAMING WORLD</p>
+    <h1>PLAY. COMPETE.<br><span>CONNECT.</span></h1>
+    <p>Discover games, challenge friends and enjoy the fun.</p>
+    <button class="primary-btn" onclick="scrollToGames()">EXPLORE GAMES →</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>🎮</span><h2>04</h2><p>Games planned</p>
+    </div>
+    <div class="stat-card">
+      <span>🏆</span><h2>0</h2><p>Champions</p>
+    </div>
+    <div class="stat-card">
+      <span>👥</span><h2>0</h2><p>Players online</p>
+    </div>
+  </section>
+
+  <section class="games" id="games">
+    <p class="tagline">CHOOSE YOUR CHALLENGE</p>
+    <h2>Featured Games</h2>
+
+    <div class="game-grid">
+      <div class="game-card">
+        <div class="game-icon">⚡</div>
+        <h3>Tap Rush</h3>
+        <p>Test your speed and reflexes.</p>
+        <button onclick="showMessage('Tap Rush coming soon!')">PLAY NOW →</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">🧠</div>
+        <h3>Memory Match</h3>
+        <p>Challenge your memory skills.</p>
+        <button onclick="showMessage('Memory Match coming soon!')">PLAY NOW →</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">⭕</div>
+        <h3>Tic Tac Toe</h3>
+        <p>Challenge another player.</p>
+        <button onclick="showMessage('Tic Tac Toe coming soon!')">PLAY NOW →</button>
+      </div>
+
+      <div class="game-card">
+        <div class="game-icon">❓</div>
+        <h3>Quiz Arena</h3>
+        <p>Test your knowledge.</p>
+        <button onclick="showMessage('Quiz Arena coming soon!')">PLAY NOW →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <a href="#" class="active">🏠<span>Home</span></a>
+  <a href="#games">🎮<span>Games</span></a>
+  <a href="#" onclick="showMessage('Ranks coming soon!')">🏆<span>Ranks</span></a>
+  <a href="#" onclick="showMessage('Profile coming soon!')">👤<span>Profile</span></a>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+                                 </html>
+  
