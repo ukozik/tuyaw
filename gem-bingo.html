@@ -133,7 +133,7 @@ body.boom{
   <div class="stat">MOVES<strong id="moves">25</strong></div>
   <div class="stat">TIME<strong id="timer">02:00</strong></div>
  </div>
- <div id="goal">TARGET: 500 POINTS</div>
+ <div id="goal">TARGET: 2500 POINTS</div>
  <div id="board"></div>
  <div id="message">Match 3 or more identical gems!</div>
  <div id="levelup"></div>
@@ -398,68 +398,85 @@ function findMatches(){
 }
 
 
+
 function resolveMatches(){
+ if(finished)return;
+
  let matches=findMatches();
 
  if(matches.size===0){
+  explodingCells.clear();
   busy=false;
   checkGame();
   return;
  }
 
+ // SCORING
  if(matches.size===3){
- score+=100;
-}
-else if(matches.size===4){
- score+=150;
-}
-else if(matches.size===5){
- score+=200;
-}
-else if(matches.size>=6){
- score+=250;
-}
+  score+=100;
+ }
+ else if(matches.size===4){
+  score+=150;
+ }
+ else if(matches.size===5){
+  score+=200;
+ }
+ else if(matches.size>=6){
+  score+=250;
+ }
 
-if(matches.size>=3){
+ // NEON BOOM
  triggerBoom();
-}
 
  el("message").textContent=
   matches.size>=5?"MEGA GEM COMBO! ✨":
   matches.size>=4?"SUPER MATCH! 💥":"NICE MATCH! 💎";
 
- // Remove matched gems
- for(const pos of matches){
-  const [r,c]=pos.split(",").map(Number);
-  board[r][c]=-1;
- }
+ // SHOW EXPLOSION BEFORE REMOVING GEMS
+ explodingCells=new Set(matches);
+ render();
 
- // Gravity and refill from above
- for(let c=0;c<SIZE;c++){
-  let gems=[];
+ setTimeout(()=>{
+  if(finished){
+   explodingCells.clear();
+   return;
+  }
 
-  for(let r=SIZE-1;r>=0;r--){
-   if(board[r][c]!==-1){
-    gems.push(board[r][c]);
+  // REMOVE MATCHED GEMS
+  for(const pos of matches){
+   const [r,c]=pos.split(",").map(Number);
+   board[r][c]=-1;
+  }
+
+  // GRAVITY AND REFILL
+  for(let c=0;c<SIZE;c++){
+   let gems=[];
+
+   for(let r=SIZE-1;r>=0;r--){
+    if(board[r][c]!==-1){
+     gems.push(board[r][c]);
+    }
+   }
+
+   while(gems.length<SIZE){
+    gems.push(randomGem());
+   }
+
+   for(let r=SIZE-1;r>=0;r--){
+    board[r][c]=gems[SIZE-1-r];
    }
   }
 
-  while(gems.length<SIZE){
-   gems.push(randomGem());
-  }
+  explodingCells.clear();
+  animateBoard=true;
+  render();
 
-  for(let r=SIZE-1;r>=0;r--){
-   board[r][c]=gems[SIZE-1-r];
-  }
- }
+  // CHECK CASCADING MATCHES
+  setTimeout(resolveMatches,400);
 
- // Animate falling gems
- animateBoard=true;
- render();
-
- // Check cascading matches
- setTimeout(resolveMatches,400);
+ },300);
 }
+
 
 
 function checkGame(){
