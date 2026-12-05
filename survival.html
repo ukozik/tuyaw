@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUYAW - Survival Horror</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050408;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:18px;background:#10091a;border-bottom:1px solid #8b35ff}
+h1{color:#c18aff;text-shadow:0 0 15px #9d38ff;margin:0}
+.subtitle{color:#aaa;margin-top:6px}
+main{max-width:520px;margin:auto;padding:16px}
+.stats{display:flex;justify-content:space-around;gap:8px;margin:16px 0}
+.stat{background:#171020;border:1px solid #7133a8;border-radius:10px;padding:10px;flex:1}
+.stat strong{display:block;color:#d4a7ff;margin-top:5px}
+#message{min-height:42px;color:#d8b7ff;padding:10px}
+#maze{
+ display:grid;grid-template-columns:repeat(9,1fr);
+ gap:3px;background:#28153a;padding:5px;
+ border:2px solid #923dff;border-radius:10px;
+ box-shadow:0 0 22px #7625b8;
+}
+.cell{
+ aspect-ratio:1;background:#17121e;border-radius:3px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:clamp(15px,5vw,24px);
+}
+.wall{background:#503267}
+.player{background:#44206b}
+.monster{background:#541b38}
+.exit{background:#174b38}
+.controls{margin:18px auto;display:grid;
+ grid-template-columns:repeat(3,65px);gap:7px;justify-content:center}
+.controls button, .action{
+ background:#351454;color:white;border:1px solid #ad66ff;
+ border-radius:10px;padding:15px;font-size:20px;
+}
+button:active{background:#8c36d9}
+.action{font-size:15px;margin:5px}
+.note{font-size:12px;color:#aaa;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+ <h1>TUYAW</h1>
+ <div class="subtitle">SURVIVAL HORROR · CHAPTER 1</div>
+</header>
+<main>
+ <h2>THE HAUNTED MAZE</h2>
+ <p class="note">Collect all 3 keys. Avoid the Shadow. Find the exit!</p>
+
+ <div class="stats">
+  <div class="stat">KEYS<strong id="keys">0 / 3</strong></div>
+  <div class="stat">TIME<strong id="time">0s</strong></div>
+  <div class="stat">SCORE<strong id="score">0</strong></div>
+ </div>
+
+ <div id="message">Find the keys and escape!</div>
+ <div id="maze"></div>
+
+ <div class="controls">
+  <div></div><button onclick="move(0,-1)">▲</button><div></div>
+  <button onclick="move(-1,0)">◀</button>
+  <button onclick="move(0,1)">▼</button>
+  <button onclick="move(1,0)">▶</button>
+ </div>
+
+ <button class="action" onclick="restart()">RESTART GAME</button>
+ <button class="action" onclick="location.href='index.html'">BACK TO HUB</button>
+ <p class="note">Computer: Arrow keys or WASD · Mobile: Touch controls</p>
+</main>
+
+<script>
+const layout=[
+"#########",
+"#P..#...#",
+"#.#.#.#.#",
+"#.#...#K#",
+"#.###.#.#",
+"#K....#.#",
+"###.#...#",
+"#...#K.E#",
+"#########"
+];
+
+let map=[],player={x:1,y:1},monster={x:7,y:1};
+let keys=0,seconds=0,score=0,ended=false;
+let timer,monsterTimer;
+
+function setup(){
+ map=layout.map(row=>row.split(""));
+ player={x:1,y:1};
+ monster={x:7,y:1};
+ keys=0;seconds=0;score=0;ended=false;
+ clearInterval(timer);clearInterval(monsterTimer);
+ document.getElementById("message").textContent="Find the keys and escape!";
+ update();
+ timer=setInterval(()=>{
+  if(!ended){seconds++;document.getElementById("time").textContent=seconds+"s";}
+ },1000);
+ monsterTimer=setInterval(moveMonster,850);
+}
+
+function update(){
+ document.getElementById("keys").textContent=keys+" / 3";
+ document.getElementById("score").textContent=score;
+ const maze=document.getElementById("maze");
+ maze.innerHTML="";
+ for(let y=0;y<map.length;y++){
+  for(let x=0;x<map[y].length;x++){
+   const cell=document.createElement("div");
+   cell.className="cell";
+   let item=map[y][x];
+   if(item==="#"){cell.classList.add("wall");cell.textContent="";}
+   if(item==="K")cell.textContent="🗝️";
+   if(item==="E"){cell.classList.add("exit");cell.textContent="🚪";}
+   if(x===monster.x&&y===monster.y){
+    cell.classList.add("monster");cell.textContent="👾";
+   }
+   if(x===player.x&&y===player.y){
+    cell.classList.add("player");cell.textContent="🧍";
+   }
+   maze.appendChild(cell);
+  }
+ }
+}
+
+function move(dx,dy){
+ if(ended)return;
+ const x=player.x+dx,y=player.y+dy;
+ if(!map[y]||map[y][x]==="#")return;
+ player={x,y};
+ if(map[y][x]==="K"){
+  map[y][x]=".";
+  keys++;score+=100;
+  document.getElementById("message").textContent="Key collected!";
+ }
+ if(map[y][x]==="E"){
+  if(keys===3){win();return;}
+  document.getElementById("message").textContent="The exit is locked! Find all 3 keys.";
+ }
+ checkMonster();update();
+}
+
+function moveMonster(){
+ if(ended)return;
+ const choices=[[0,1],[0,-1],[1,0],[-1,0]];
+ choices.sort(()=>Math.random()-.5);
+ for(const [dx,dy] of choices){
+  const x=monster.x+dx,y=monster.y+dy;
+  if(map[y]&&map[y][x]!== "#" && map[y][x]!=="E"){
+   monster={x,y};break;
+  }
+ }
+ checkMonster();update();
+}
+
+function checkMonster(){
+ if(player.x===monster.x&&player.y===monster.y){
+  ended=true;clearInterval(timer);clearInterval(monsterTimer);
+  document.getElementById("message").textContent=
+   "The Shadow caught you! Try again.";
+ }
+}
+
+function win(){
+ ended=true;clearInterval(timer);clearInterval(monsterTimer);
+ score+=Math.max(0,300-seconds);
+ document.getElementById("score").textContent=score;
+ document.getElementById("message").textContent=
+  "YOU ESCAPED! Chapter 1 Complete! 🏆";
+}
+
+function restart(){setup();}
+document.addEventListener("keydown",e=>{
+ const keysMap={
+  ArrowUp:[0,-1],w:[0,-1],
+  ArrowDown:[0,1],s:[0,1],
+  ArrowLeft:[-1,0],a:[-1,0],
+  ArrowRight:[1,0],d:[1,0]
+ };
+ if(keysMap[e.key]){
+  e.preventDefault();move(...keysMap[e.key]);
+ }
+});
+setup();
+</script>
+</body>
+</html>
