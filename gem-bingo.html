@@ -120,7 +120,10 @@ function startLevel(){
  score=0;
  moves=Math.max(15,25-Math.floor((level-1)/10));
  target=500+(level-1)*250;
- selected=null;busy=false;finished=false;
+ selected=null;
+busy=false;
+finished=false;
+levelWon=false;
  clearInterval(gameTimer);
 timeLeft=120;
 updateTimer();
