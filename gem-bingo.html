@@ -141,6 +141,7 @@ gameTimer=setInterval(()=>{
   clearInterval(gameTimer);
   el("message").textContent="⏰ TIME'S UP!";
   el("levelup").textContent="FINAL SCORE: "+score;
+render();
  }
 },1000);
  for(let r=0;r<SIZE;r++){
