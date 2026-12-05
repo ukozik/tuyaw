@@ -416,6 +416,9 @@ else if(matches.size===5){
 else if(matches.size>=6){
  score+=250;
 }
+else if(matches.size>=3){
+ triggerBoom();
+ }
 
  el("message").textContent=
   matches.size>=5?"MEGA GEM COMBO! ✨":
