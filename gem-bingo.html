@@ -194,6 +194,63 @@ const randomGem=()=>Math.floor(Math.random()*symbols.length);
   String(seconds).padStart(2,"0");
  }
  
+// TUYAW NEON BOOM
+let boomAudio=null;
+
+function playBoom(){
+ try{
+  const AudioContext=
+   window.AudioContext||window.webkitAudioContext;
+
+  if(!AudioContext)return;
+
+  if(!boomAudio)boomAudio=new AudioContext();
+
+  if(boomAudio.state==="suspended"){
+   boomAudio.resume();
+  }
+
+  const osc=boomAudio.createOscillator();
+  const gain=boomAudio.createGain();
+
+  osc.type="sine";
+  osc.frequency.setValueAtTime(
+   110,boomAudio.currentTime
+  );
+  osc.frequency.exponentialRampToValueAtTime(
+   35,boomAudio.currentTime+.22
+  );
+
+  gain.gain.setValueAtTime(
+   .35,boomAudio.currentTime
+  );
+  gain.gain.exponentialRampToValueAtTime(
+   .001,boomAudio.currentTime+.25
+  );
+
+  osc.connect(gain);
+  gain.connect(boomAudio.destination);
+
+  osc.start();
+  osc.stop(boomAudio.currentTime+.25);
+ }catch(error){
+  console.log("Sound unavailable");
+ }
+}
+
+function triggerBoom(){
+ document.body.classList.remove("boom");
+ void document.body.offsetWidth;
+ document.body.classList.add("boom");
+
+ const flash=el("boomFlash");
+ flash.classList.remove("active");
+ void flash.offsetWidth;
+ flash.classList.add("active");
+
+ playBoom();
+ }
+ 
 function startLevel(){
  score=0;
  moves=Math.max(15,25-Math.floor((level-1)/10));
