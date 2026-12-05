@@ -344,10 +344,10 @@ function nextLevel(){
 }
 
 el("levelup").addEventListener("click",()=>{
- if(finished&&score>=target)nextLevel();
+ if(finished&&levelWon)nextLevel();
 });
 el("message").addEventListener("click",()=>{
- if(finished&&score>=target)nextLevel();
+ if(finished&&levelWon)nextLevel();
 });
 startLevel();
 </script>
