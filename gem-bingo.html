@@ -542,8 +542,10 @@ function resolveMatches(){
  triggerBoom(matches.size);
 
  el("message").textContent=
-  matches.size>=5?"MEGA GEM COMBO! ✨":
-  matches.size>=4?"SUPER MATCH! 💥":"NICE MATCH! 💎";
+ matches.size>=6?"🌌 ULTIMATE NEON BLAST!":
+ matches.size===5?"🔥 MEGA EXPLOSION!":
+ matches.size===4?"💥 SUPER MATCH!":
+ "💎 NICE MATCH!";
 
  // SHOW EXPLOSION BEFORE REMOVING GEMS
  explodingCells=new Set(matches);
