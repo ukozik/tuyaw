@@ -221,10 +221,18 @@ function resolveMatches(){
   return;
  }
 
- score+=matches.size*50;
-
- if(matches.size>=4)score+=150;
- if(matches.size>=5)score+=250;
+ if(matches.size===3){
+ score+=100;
+}
+else if(matches.size===4){
+ score+=150;
+}
+else if(matches.size===5){
+ score+=200;
+}
+else if(matches.size>=6){
+ score+=250;
+}
 
  el("message").textContent=
   matches.size>=5?"MEGA GEM COMBO! ✨":
