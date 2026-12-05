@@ -265,10 +265,15 @@ body.ultimate{
 
 .hidden{
  display:none !important;
- }
- .game-area{position:relative;}
-#board{min-height:350px;}
- }
+}
+
+.game-area{
+ position:relative;
+}
+
+#board{
+ min-height:350px;
+}
  
 </style>
 </head>
@@ -433,6 +438,12 @@ function triggerBoom(size){
  playBoom();
  }
  
+ function startGame(){
+ el("startScreen").classList.add("hidden");
+ el("gameControls").classList.remove("hidden");
+ el("gameNote").classList.remove("hidden");
+ startLevel();
+}
  
 function startLevel(){
  score=0;
