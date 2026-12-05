@@ -266,7 +266,9 @@ body.ultimate{
 .hidden{
  display:none !important;
  }
- 
+ .game-area{position:relative;}
+#board{min-height:350px;}
+ }
  
 </style>
 </head>
@@ -280,13 +282,32 @@ body.ultimate{
   <div class="stat">TIME<strong id="timer">02:00</strong></div>
  </div>
  <div id="goal">TARGET: 2500 POINTS</div>
+
+<div class="game-area">
  <div id="board"></div>
- <div id="message">Match 3 or more identical gems!</div>
- <div id="levelup"></div>
+
+ <div id="startScreen" class="start-screen">
+  <h2>💎 TUYAW BINGO</h2>
+  <p>Match 3 or more identical gems!</p>
+
+  <button class="start-button" onclick="startGame()">
+   START GAME
+  </button>
+ </div>
+</div>
+
+ <div id="message"></div>
+<div id="levelup"></div>
+
+<div id="gameControls" class="hidden">
  <button class="action" onclick="startLevel()">RESTART LEVEL</button>
  <button class="action" onclick="location.href='index.html'">BACK TO HUB</button>
- <p class="note">Tap one gem, then tap an adjacent gem to swap.<br>
- Match 4 or more for bonus points!</p>
+</div>
+
+<p id="gameNote" class="note hidden">
+ Tap one gem, then tap an adjacent gem to swap.<br>
+ Match 4 or more for bonus points!
+</p>
  
 <div class="chat-box">
  <div class="chat-title">💬 TUYAW CHAT ROOM</div>
