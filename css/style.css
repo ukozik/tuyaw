@@ -292,3 +292,25 @@ main {
     font-size: 36px;
   }
 }
+
+@keyframes gemFall {
+  0% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(8%);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(-3%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.gem.falling {
+  animation: gemFall 0.38s ease-out;
+}
+
