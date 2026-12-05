@@ -211,37 +211,58 @@ function findMatches(){
  return found;
 }
 
+
 function resolveMatches(){
  let matches=findMatches();
+
  if(matches.size===0){
   busy=false;
   checkGame();
   return;
  }
+
  score+=matches.size*50;
+
  if(matches.size>=4)score+=150;
  if(matches.size>=5)score+=250;
+
  el("message").textContent=
   matches.size>=5?"MEGA GEM COMBO! ✨":
   matches.size>=4?"SUPER MATCH! 💥":"NICE MATCH! 💎";
+
+ // Remove matched gems
  for(const pos of matches){
   const [r,c]=pos.split(",").map(Number);
   board[r][c]=-1;
  }
+
+ // Gravity and refill from above
  for(let c=0;c<SIZE;c++){
   let gems=[];
+
   for(let r=SIZE-1;r>=0;r--){
-   if(board[r][c]!==-1)gems.push(board[r][c]);
+   if(board[r][c]!==-1){
+    gems.push(board[r][c]);
+   }
   }
-  while(gems.length<SIZE)gems.push(randomGem());
+
+  while(gems.length<SIZE){
+   gems.push(randomGem());
+  }
+
   for(let r=SIZE-1;r>=0;r--){
    board[r][c]=gems[SIZE-1-r];
   }
  }
+
+ // Animate falling gems
  animateBoard=true;
-render();
- setTimeout(resolveMatches,250);
+ render();
+
+ // Check cascading matches
+ setTimeout(resolveMatches,400);
 }
+
 
 function checkGame(){
  if(score>=target){
