@@ -301,7 +301,7 @@ render();
  render();
 }
 
-
+let explodingCells=new Set();
 let animateBoard = false;
 
 function render(){
@@ -322,6 +322,9 @@ function render(){
 
    if(animateBoard){
     cell.classList.add("falling");
+   }
+   if(explodingCells.has(r+","+c)){
+ cell.classList.add("exploding");
    }
 
    if(selected&&selected.r===r&&selected.c===c){
