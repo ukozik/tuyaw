@@ -98,6 +98,7 @@ let score=0;
 let moves=25;
 let target=500;
 let busy=false;
+let levelWon=false;
 let finished=false;
 let timeLeft=120;
 let gameTimer=null;
@@ -317,6 +318,7 @@ else if(matches.size>=6){
 
 function checkGame(){
  if(score>=target){
+  levelWon=true;
   finished=true;
   clearInterval(gameTimer);
   el("message").textContent="LEVEL COMPLETE! 🏆";
