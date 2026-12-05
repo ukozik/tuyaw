@@ -295,11 +295,17 @@ body.ultimate{
  <div id="boomFlash"></div>
 <main>
  <div class="stats">
-  <div class="stat">LEVEL<strong id="level">1</strong></div>
-  <div class="stat">SCORE<strong id="score">0</strong></div>
-  <div class="stat">MOVES<strong id="moves">25</strong></div>
-  <div class="stat">TIME<strong id="timer">02:00</strong></div>
+ <div class="stat">
+  <button class="power-button"
+   onclick="location.href='index.html'"
+   aria-label="Back to hub">⏻</button>
+  LEVEL<strong id="level">1</strong>
  </div>
+
+ <div class="stat">SCORE<strong id="score">0</strong></div>
+ <div class="stat">MOVES<strong id="moves">25</strong></div>
+ <div class="stat">TIME<strong id="timer">02:00</strong></div>
+</div>
  <div id="goal">TARGET: 2500 POINTS</div>
 
 <div class="game-area">
@@ -322,10 +328,6 @@ body.ultimate{
 
  <div id="message"></div>
 <div id="levelup"></div>
-
-<div id="gameControls" class="hidden">
- <button class="action" onclick="location.href='index.html'">🔘</button>
-</div>
  
 <div class="chat-box">
  <div class="chat-title">💬 TUYAW CHAT ROOM</div>
@@ -453,7 +455,6 @@ function triggerBoom(size){
  
  function startGame(){
  el("startScreen").classList.add("hidden");
- el("gameControls").classList.remove("hidden");
  startLevel();
 }
  
