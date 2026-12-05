@@ -78,6 +78,50 @@ button.action{
 }
 .note{color:#999;font-size:12px;line-height:1.5}
 #levelup{font-size:18px;color:#d4a0ff;font-weight:bold}
+ 
+/* NEON BOOM EFFECT */
+@keyframes gemBoom{
+  0%{transform:scale(1);opacity:1;filter:brightness(1)}
+  45%{transform:scale(1.5);opacity:.9;filter:brightness(3)}
+  100%{transform:scale(.2);opacity:0;filter:brightness(2)}
+}
+
+.gem.exploding{
+  animation:gemBoom .3s ease-out forwards;
+  background:#a020f0;
+  box-shadow:0 0 25px #d4a0ff;
+}
+
+@keyframes screenBoom{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-4px)}
+  40%{transform:translateX(4px)}
+  60%{transform:translateX(-3px)}
+  80%{transform:translateX(3px)}
+}
+
+body.boom{
+  animation:screenBoom .25s ease;
+}
+
+#boomFlash{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#d4a0ff66,transparent 70%);
+  opacity:0;
+  pointer-events:none;
+  z-index:99;
+}
+
+#boomFlash.active{
+  animation:flashBoom .35s ease-out;
+}
+
+@keyframes flashBoom{
+  0%{opacity:1}
+  100%{opacity:0}
+ }
+ 
 </style>
 </head>
 <body>
