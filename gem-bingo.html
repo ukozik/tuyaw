@@ -376,6 +376,79 @@ el("levelup").addEventListener("click",()=>{
 el("message").addEventListener("click",()=>{
  if(finished&&levelWon)nextLevel();
 });
+ 
+// TUYAW LOCAL CHAT
+function loadChat(){
+ const messages=JSON.parse(
+  localStorage.getItem("tuyawChat")||"[]"
+ );
+
+ const box=el("chatMessages");
+ box.innerHTML="";
+
+ messages.forEach(msg=>{
+  const item=document.createElement("div");
+  item.className="chat-message";
+
+  const name=document.createElement("div");
+  name.className="chat-name";
+  name.textContent=msg.name;
+
+  const content=document.createElement("div");
+  content.className="chat-text";
+  content.textContent=msg.text;
+
+  const time=document.createElement("div");
+  time.className="chat-time";
+  time.textContent=msg.time;
+
+  item.append(name,content,time);
+  box.appendChild(item);
+ });
+
+ box.scrollTop=box.scrollHeight;
+}
+
+function sendChat(){
+ const nameInput=el("chatName");
+ const messageInput=el("chatInput");
+
+ const name=nameInput.value.trim();
+ const message=messageInput.value.trim();
+
+ if(!name){
+  nameInput.focus();
+  return;
+ }
+
+ if(!message)return;
+
+ const messages=JSON.parse(
+  localStorage.getItem("tuyawChat")||"[]"
+ );
+
+ messages.push({
+  name:name,
+  text:message,
+  time:new Date().toLocaleTimeString()
+ });
+
+ localStorage.setItem(
+  "tuyawChat",
+  JSON.stringify(messages.slice(-100))
+ );
+
+ messageInput.value="";
+ loadChat();
+ messageInput.focus();
+}
+
+el("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendChat();
+});
+
+loadChat();
+ 
 startLevel();
 </script>
 </body>
