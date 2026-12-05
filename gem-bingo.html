@@ -155,10 +155,12 @@ button.action{
 .note{color:#999;font-size:12px;line-height:1.5}
 #levelup{font-size:18px;color:#d4a0ff;font-weight:bold}
  
-/* NEON BOOM EFFECT */
+
+/* TUYAW MEGA COMBO EFFECTS */
+
 @keyframes gemBoom{
   0%{transform:scale(1);opacity:1;filter:brightness(1)}
-  45%{transform:scale(1.5);opacity:.9;filter:brightness(3)}
+  45%{transform:scale(1.5);opacity:1;filter:brightness(3)}
   100%{transform:scale(.2);opacity:0;filter:brightness(2)}
 }
 
@@ -168,16 +170,24 @@ button.action{
   box-shadow:0 0 25px #d4a0ff;
 }
 
-@keyframes screenBoom{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-4px)}
-  40%{transform:translateX(4px)}
-  60%{transform:translateX(-3px)}
-  80%{transform:translateX(3px)}
+@keyframes megaBoom{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.12)}
+  50%{transform:scale(.94)}
+  75%{transform:scale(1.06)}
+  100%{transform:scale(1)}
 }
 
 body.boom{
-  animation:screenBoom .25s ease;
+  animation:megaBoom .3s ease;
+}
+
+body.mega{
+  animation:megaBoom .45s ease;
+}
+
+body.ultimate{
+  animation:megaBoom .65s ease;
 }
 
 #boomFlash{
@@ -193,10 +203,21 @@ body.boom{
   animation:flashBoom .35s ease-out;
 }
 
+#boomFlash.mega{
+  background:radial-gradient(circle,#e8aaffaa,#9b30ff55,transparent 75%);
+  animation:flashBoom .5s ease-out;
+}
+
+#boomFlash.ultimate{
+  background:radial-gradient(circle,#ffffffdd,#bd55ffff,#6410a0aa,transparent 85%);
+  animation:flashBoom .7s ease-out;
+}
+
 @keyframes flashBoom{
   0%{opacity:1}
   100%{opacity:0}
- }
+}
+
  
 </style>
 </head>
@@ -314,18 +335,34 @@ function playBoom(){
  }
 }
 
-function triggerBoom(){
- document.body.classList.remove("boom");
- void document.body.offsetWidth;
- document.body.classList.add("boom");
 
+function triggerBoom(size){
+ const body=document.body;
  const flash=el("boomFlash");
- flash.classList.remove("active");
+
+ body.classList.remove("boom","mega","ultimate");
+ flash.classList.remove("active","mega","ultimate");
+
+ void body.offsetWidth;
+
+ if(size>=6){
+  body.classList.add("ultimate");
+  flash.classList.add("ultimate");
+ }
+ else if(size>=5){
+  body.classList.add("mega");
+  flash.classList.add("mega");
+ }
+ else{
+  body.classList.add("boom");
+ }
+
  void flash.offsetWidth;
  flash.classList.add("active");
 
  playBoom();
  }
+ 
  
 function startLevel(){
  score=0;
