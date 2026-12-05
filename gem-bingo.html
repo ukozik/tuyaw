@@ -86,6 +86,29 @@ button.action{
  <button class="action" onclick="location.href='index.html'">BACK TO HUB</button>
  <p class="note">Tap one gem, then tap an adjacent gem to swap.<br>
  Match 4 or more for bonus points!</p>
+ 
+<div class="chat-box">
+ <div class="chat-title">💬 TUYAW CHAT ROOM</div>
+
+ <div id="chatMessages" class="chat-messages">
+ </div>
+
+ <div class="chat-inputs">
+  <input id="chatName" type="text"
+   placeholder="Your nickname" maxlength="18">
+ </div>
+
+ <div class="chat-inputs">
+  <input id="chatInput" type="text"
+   placeholder="Type a message..." maxlength="200">
+  <button class="chat-send" onclick="sendChat()">SEND</button>
+ </div>
+
+ <div class="chat-note">
+  Local chat preview • Messages stay on this browser
+ </div>
+</div>
+ 
 </main>
 
 <script>
