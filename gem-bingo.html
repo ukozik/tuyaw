@@ -153,8 +153,6 @@ function render(){
 
  animateBoard=false;
   }
- }
-}
 
 function tap(r,c){
  if(busy||finished)return;
@@ -240,7 +238,8 @@ function resolveMatches(){
    board[r][c]=gems[SIZE-1-r];
   }
  }
- render();
+ animateBoard=true;
+render();
  setTimeout(resolveMatches,250);
 }
 
