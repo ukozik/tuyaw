@@ -12,29 +12,22 @@
 
 body{
  margin:0;
+ padding:18px;
  background:#080410;
  color:white;
  font-family:Arial,sans-serif;
- padding:18px;
 }
 
-.container{
- max-width:480px;
- margin:auto;
-}
+.container{max-width:480px;margin:auto}
 
 .header{
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:25px;
+ margin-bottom:22px;
 }
 
-.logo{
- color:#d4a0ff;
- font-size:23px;
- font-weight:bold;
-}
+.logo{color:#d4a0ff;font-size:23px;font-weight:bold}
 
 .back{
  color:white;
@@ -71,10 +64,9 @@ body{
  color:#e5caff;
 }
 
-.member{
- color:#a98cc4;
- font-size:12px;
-}
+.member{color:#a98cc4;font-size:12px}
+
+.section-title{color:#d4a0ff;margin-top:25px}
 
 .wallet{
  display:grid;
@@ -102,32 +94,80 @@ body{
  color:#e5caff;
 }
 
-.menu{
- display:grid;
- gap:10px;
- margin-top:20px;
-}
+.menu{display:grid;gap:10px;margin-top:15px}
 
-.menu a{
+.menu button{
  display:flex;
  align-items:center;
  gap:13px;
- padding:17px;
+ width:100%;
+ padding:16px;
  background:#1b1029;
  border:1px solid #39234f;
  border-radius:12px;
  color:white;
- text-decoration:none;
+ text-align:left;
  font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
 }
 
-.menu a span{
- font-size:22px;
+.menu button span{font-size:22px}
+
+.panel{
+ display:none;
+ margin-top:15px;
+ padding:17px;
+ background:#1b1029;
+ border:1px solid #563477;
+ border-radius:13px;
 }
 
-.section-title{
- color:#d4a0ff;
- margin-top:25px;
+.panel.show{display:block}
+
+.panel input,.panel select{
+ width:100%;
+ padding:12px;
+ margin:7px 0 12px;
+ border-radius:8px;
+ border:1px solid #71469a;
+ background:#10091a;
+ color:white;
+}
+
+.action-btn{
+ width:100%;
+ padding:12px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(135deg,#6723a5,#a33cff);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.emoji-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:12px 0;
+}
+
+.emoji-list button{
+ width:48px;
+ height:48px;
+ border:1px solid #71469a;
+ border-radius:10px;
+ background:#10091a;
+ font-size:25px;
+ cursor:pointer;
+}
+
+.history-item{
+ padding:12px 0;
+ border-bottom:1px solid #39234f;
+ color:#d9c5ed;
+ font-size:13px;
 }
 
 .notice{
@@ -140,6 +180,7 @@ body{
  text-align:center;
  line-height:1.6;
 }
+
 </style>
 </head>
 
@@ -152,8 +193,8 @@ body{
  </div>
 
  <div class="profile-card">
-  <div class="avatar">👤</div>
-  <h2>PLAYER NAME</h2>
+  <div class="avatar" id="avatar">👤</div>
+  <h2 id="playerName">PLAYER NAME</h2>
   <div class="member">TUYAW MEMBER</div>
  </div>
 
@@ -166,7 +207,7 @@ body{
   </div>
 
   <div class="wallet-card">
-   <p>🎁 GIFT EARNINGS</p>
+   <p>🎁 GIFT CREDITS</p>
    <strong id="earnings">250</strong>
   </div>
  </div>
@@ -174,33 +215,135 @@ body{
  <h3 class="section-title">MY ACCOUNT</h3>
 
  <div class="menu">
-  <a href="javascript:void(0)">
-   <span>🛍️</span> COIN STORE
-  </a>
+  <button onclick="togglePanel('editPanel')">
+   <span>👤</span> EDIT PROFILE
+  </button>
 
-  <a href="javascript:void(0)">
-   <span>🎁</span> MY GIFTS
-  </a>
+  <button onclick="togglePanel('avatarPanel')">
+   <span>🎨</span> CHANGE AVATAR
+  </button>
 
-  <a href="javascript:void(0)">
-   <span>💰</span> EARNINGS DASHBOARD
-  </a>
-
-  <a href="javascript:void(0)">
+  <button onclick="togglePanel('historyPanel');showHistory()">
    <span>📜</span> TRANSACTION HISTORY
-  </a>
+  </button>
+ </div>
 
-  <a href="javascript:void(0)">
-   <span>⚙️</span> ACCOUNT SETTINGS
-  </a>
+ <div class="panel" id="editPanel">
+  <h3>Edit Player Name</h3>
+  <input id="nameInput" maxlength="20" placeholder="Enter player name">
+  <button class="action-btn" onclick="saveName()">SAVE NAME</button>
+ </div>
+
+ <div class="panel" id="avatarPanel">
+  <h3>Choose Avatar</h3>
+  <div class="emoji-list">
+   <button onclick="saveAvatar('👤')">👤</button>
+   <button onclick="saveAvatar('😎')">😎</button>
+   <button onclick="saveAvatar('🐺')">🐺</button>
+   <button onclick="saveAvatar('🦊')">🦊</button>
+   <button onclick="saveAvatar('🐉')">🐉</button>
+   <button onclick="saveAvatar('👑')">👑</button>
+   <button onclick="saveAvatar('🎮')">🎮</button>
+   <button onclick="saveAvatar('🦁')">🦁</button>
+  </div>
+ </div>
+
+ <div class="panel" id="historyPanel">
+  <h3>Transaction History</h3>
+  <div id="historyList">No transactions yet.</div>
  </div>
 
  <div class="notice">
   TUYAW DEMO WALLET<br>
   All displayed balances are virtual demo credits.
   They have no cash value and cannot be withdrawn.
+  Profile data is saved locally in this browser.
  </div>
 
 </div>
+
+<script>
+const getData=(key,fallback)=>{
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(e){
+  return fallback;
+ }
+};
+
+let player={
+ name:getData("tuyaw_name","PLAYER NAME"),
+ avatar:getData("tuyaw_avatar","👤"),
+ coins:getData("tuyaw_coins",1000),
+ earnings:getData("tuyaw_earnings",250),
+ history:getData("tuyaw_history",[])
+};
+
+function saveData(){
+ localStorage.setItem("tuyaw_name",JSON.stringify(player.name));
+ localStorage.setItem("tuyaw_avatar",JSON.stringify(player.avatar));
+ localStorage.setItem("tuyaw_coins",JSON.stringify(player.coins));
+ localStorage.setItem("tuyaw_earnings",JSON.stringify(player.earnings));
+ localStorage.setItem("tuyaw_history",JSON.stringify(player.history));
+}
+
+function renderProfile(){
+ document.getElementById("playerName").textContent=player.name;
+ document.getElementById("avatar").textContent=player.avatar;
+ document.getElementById("coins").textContent=player.coins.toLocaleString();
+ document.getElementById("earnings").textContent=player.earnings.toLocaleString();
+}
+
+function togglePanel(id){
+ document.querySelectorAll(".panel").forEach(panel=>{
+  if(panel.id!==id)panel.classList.remove("show");
+ });
+ document.getElementById(id).classList.toggle("show");
+}
+
+function saveName(){
+ const name=document.getElementById("nameInput").value.trim();
+
+ if(!name){
+  alert("Please enter a player name.");
+  return;
+ }
+
+ player.name=name;
+ saveData();
+ renderProfile();
+ document.getElementById("editPanel").classList.remove("show");
+ alert("Profile name saved!");
+}
+
+function saveAvatar(emoji){
+ player.avatar=emoji;
+ saveData();
+ renderProfile();
+ document.getElementById("avatarPanel").classList.remove("show");
+}
+
+function showHistory(){
+ const list=document.getElementById("historyList");
+
+ if(player.history.length===0){
+  list.textContent="No transactions yet.";
+  return;
+ }
+
+ list.innerHTML="";
+
+ player.history.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item";
+  row.textContent=item;
+  list.appendChild(row);
+ });
+}
+
+renderProfile();
+</script>
+
 </body>
 </html>
