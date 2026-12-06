@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080410">
+<title>TUYAW - Room Settings</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ min-height:100vh;
+ background:#080410;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{
+ max-width:480px;
+ margin:auto;
+}
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+}
+
+.logo{
+ color:#d4a0ff;
+ font-size:21px;
+ font-weight:bold;
+}
+
+.back{
+ color:white;
+ text-decoration:none;
+ background:#251438;
+ padding:10px 14px;
+ border-radius:9px;
+}
+
+.settings-card{
+ background:linear-gradient(145deg,#24123b,#120a20);
+ border:1px solid #743bb0;
+ border-radius:18px;
+ padding:22px 17px;
+ box-shadow:0 0 20px #6e2ba533;
+}
+
+.settings-card h2{
+ color:#e5caff;
+ text-align:center;
+ margin-top:5px;
+}
+
+.description{
+ text-align:center;
+ color:#b99bd2;
+ font-size:12px;
+ margin-bottom:25px;
+}
+
+.field-title{
+ display:block;
+ color:#d4a0ff;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:9px;
+}
+
+input{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #71469a;
+ background:#10091a;
+ color:white;
+ font-size:15px;
+ outline:none;
+}
+
+.room-id{
+ margin-top:20px;
+ padding:14px;
+ border-radius:10px;
+ background:#10091a;
+ color:#c9a8ff;
+ font-size:12px;
+}
+
+.room-id strong{
+ display:block;
+ margin-top:7px;
+ font-size:16px;
+}
+
+.host{
+ margin-top:13px;
+ color:#b99bd2;
+ font-size:12px;
+}
+
+.save{
+ width:100%;
+ margin-top:20px;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(135deg,#6723a5,#a33cff);
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+
+.back-room{
+ display:block;
+ text-align:center;
+ margin-top:15px;
+ padding:14px;
+ background:#251438;
+ border-radius:10px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.notice{
+ color:#a98cc4;
+ text-align:center;
+ font-size:11px;
+ line-height:1.6;
+ margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="header">
+  <div class="logo">🏠 ROOM SETTINGS</div>
+  <a href="rooms.html" class="back">← ROOM</a>
+ </div>
+
+ <div class="settings-card">
+
+  <h2>⚙️ MY ROOM</h2>
+
+  <p class="description">
+   Customize your personal TUYAW room.
+  </p>
+
+  <label class="field-title" for="roomNameInput">
+   ROOM NAME
+  </label>
+
+  <input
+   id="roomNameInput"
+   type="text"
+   maxlength="30"
+   placeholder="Enter your room name"
+  >
+
+  <div class="room-id">
+   ROOM ID
+   <strong id="roomId">TUYAW-0001</strong>
+  </div>
+
+  <div class="host">
+   ROOM HOST: <strong id="hostName">PLAYER</strong>
+  </div>
+
+  <button class="save" onclick="saveRoomName()">
+   SAVE ROOM SETTINGS
+  </button>
+
+  <a href="rooms.html" class="back-room">
+   BACK TO MY ROOM
+  </a>
+
+ </div>
+
+ <div class="notice">
+  TUYAW ROOM SETTINGS<br>
+  Your room name is saved in this browser.
+ </div>
+
+</div>
+
+<script>
+function getSavedValue(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(e){
+  return fallback;
+ }
+}
+
+const input=document.getElementById("roomNameInput");
+
+input.value=
+ localStorage.getItem("tuyaw_room_name") || "MY ROOM";
+
+document.getElementById("roomId").textContent=
+ localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
+
+document.getElementById("hostName").textContent=
+ getSavedValue("tuyaw_name","PLAYER NAME");
+
+function saveRoomName(){
+ const name=input.value.trim();
+
+ if(!name){
+  alert("Please enter a room name.");
+  return;
+ }
+
+ localStorage.setItem("tuyaw_room_name",name);
+
+ alert("Room name successfully saved!");
+}
+</script>
+
+</body>
+  </html>
+    
