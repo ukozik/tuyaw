@@ -686,7 +686,8 @@ main{
 </main>
 
 <script>
-const symbols=["💎","🔮","❤️","🟣","🟢","⭐"];
+
+const symbols=["💎","🔮","❤️","🟣","🟢","⭐","💣"];
 const SIZE=8;
 let board=[];
 let selected=null;
@@ -702,8 +703,14 @@ let gameTimer=null;
 let countdownInterval=null;
 
 const el=id=>document.getElementById(id);
-const randomGem=()=>Math.floor(Math.random()*symbols.length);
 
+const randomGem=()=>{
+ if(level>=2 && Math.random()<0.12){
+  return symbols.length-1;
+ }
+ return Math.floor(Math.random()*(symbols.length-1));
+};
+  
 let explodingCells=new Set();
 let animateBoard=false;
  
