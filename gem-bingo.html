@@ -901,12 +901,23 @@ function startLevel(){
 let startY=0;
 
 cell.onpointerdown=(e)=>{
+  cell.onpointerup=(e)=>{
+ if(busy||finished)return;
+
+ const dx=e.clientX-startX;
+ startX=e.clientX;
+ startY=e.clientY;
+ cell.setPointerCapture(e.pointerId);
+};
+cell.onpointerdown=(e)=>{
  startX=e.clientX;
  startY=e.clientY;
  cell.setPointerCapture(e.pointerId);
 };
 
 cell.onpointerup=(e)=>{
+ if(busy||finished)return;
+
  const dx=e.clientX-startX;
  const dy=e.clientY-startY;
 
@@ -926,6 +937,7 @@ cell.onpointerup=(e)=>{
  selected=null;
  swap(r,c,nr,nc);
 };
+
    root.appendChild(cell);
   }
  }
