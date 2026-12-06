@@ -167,6 +167,21 @@ input{
    maxlength="30"
    placeholder="Enter your room name"
   >
+  <div style="margin-top:20px;">
+ <label class="field-title" for="roomPasswordInput">
+  🔐 ROOM PASSWORD
+ </label>
+
+ <input
+  id="roomPasswordInput"
+  type="password"
+  maxlength="30"
+  placeholder="Set room password (optional)"
+ >
+ <p style="color:#a98cc4;font-size:11px;">
+  Leave blank if you want your room to be public.
+ </p>
+  </div>
 
   <div class="room-id">
    ROOM ID
@@ -205,6 +220,11 @@ function getSavedValue(key,fallback){
 }
 
 const input=document.getElementById("roomNameInput");
+ const passwordInput =
+ document.getElementById("roomPasswordInput");
+
+passwordInput.value =
+ localStorage.getItem("tuyaw_room_password") || "";
 
 input.value=
  localStorage.getItem("tuyaw_room_name") || "MY ROOM";
@@ -217,6 +237,7 @@ document.getElementById("hostName").textContent=
 
 function saveRoomName(){
  const name=input.value.trim();
+ const password=passwordInput.value;
 
  if(!name){
   alert("Please enter a room name.");
@@ -225,10 +246,14 @@ function saveRoomName(){
 
  localStorage.setItem("tuyaw_room_name",name);
 
- alert("Room name successfully saved!");
-}
-</script>
+ localStorage.setItem(
+  "tuyaw_room_password",
+  password
+ );
 
+ alert("Room name and password successfully saved!");
+}
+</sript>
+ 
 </body>
-  </html>
-    
+ </html>
