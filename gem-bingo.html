@@ -998,65 +998,65 @@ el("message").addEventListener("click",()=>{
  
 
 // TUYAW SEAT LAYOUT
-let mySeat=null;
-let isMuted=true;
-let showSeatControls=false;
+let mySeat = null;
+let isMuted = true;
+let profileModalOpen = false;
 
-function selectSeat(index){
- if(mySeat===index){
-  showSeatControls=!showSeatControls;
+function selectSeat(index) {
+  if (mySeat === index) {
+    profileModalOpen = !profileModalOpen;
+    updateSeatLayout();
+    return;
+  }
+
+  if (mySeat !== null) {
+    el("message").textContent = "Leave your current seat first.";
+    return;
+  }
+
+  mySeat = index;
+  isMuted = true;
+  profileModalOpen = true;
+
   updateSeatLayout();
-  return;
- }
-
- if(mySeat!==null){
-  el("message").textContent="Leave your current seat first.";
-  return;
- }
-
- mySeat=index;
- isMuted=true;
- showSeatControls=false;
-
- updateSeatLayout();
 }
 
-function toggleMute(){
- if(mySeat===null)return;
+function setMute(muted) {
+  if (mySeat === null) return;
 
- isMuted=!isMuted;
-
- el("muteButton").textContent=
-  isMuted?"🎤 UNMUTE":"🔇 MUTE";
+  isMuted = muted;
+  updateSeatLayout();
 }
 
-function leaveSeat(){
- if(mySeat===null)return;
+function leaveSeat() {
+  if (mySeat === null) return;
 
- mySeat=null;
- isMuted=true;
- showSeatControls=false;
+  mySeat = null;
+  isMuted = true;
+  profileModalOpen = false;
 
- updateSeatLayout();
+  updateSeatLayout();
 }
 
-function updateSeatLayout(){
- document.querySelectorAll(".voice-seat").forEach((seat,index)=>{
-  seat.classList.toggle("active",index===mySeat);
-  seat.textContent=index===mySeat?"👤":"+";
- });
+function updateSeatLayout() {
+  document.querySelectorAll(".voice-seat").forEach((seat, index) => {
+    seat.classList.toggle("active", index === mySeat);
+    seat.textContent = index === mySeat ? "👤" : "+";
+  });
 
- el("seatStatus").textContent=
-  mySeat===null
-  ?"Hindi ka pa nakaupo sa seat"
-  :"Nakaupo ka sa Seat "+(mySeat+1);
+  el("seatStatus").textContent =
+    mySeat === null
+      ? "Hindi ka pa nakaupo sa seat"
+      : "Nakaupo ka sa Seat " + (mySeat + 1);
 
- el("seatControls").classList.toggle(
-  "hidden",!(mySeat!==null && showSeatControls)
- );
+  el("profileModal").classList.toggle(
+    "hidden",
+    !(mySeat !== null && profileModalOpen)
+  );
 
- el("muteButton").textContent=
-  isMuted?"🎤 UNMUTE":"🔇 MUTE";
+  if (mySeat !== null) {
+    el("profileModalSeat").textContent = "Seat " + (mySeat + 1);
+  }
 }
 
  
