@@ -945,38 +945,6 @@ cell.onpointerup=(e)=>{
  animateBoard=false;
  }
 
-function tap(r,c){
- if(busy||finished)return;
- if(!selected){
-  selected={r,c};render();return;
- }
- const old=selected;
- if(old.r===r&&old.c===c){
-  selected=null;render();return;
- }
- if(Math.abs(old.r-r)+Math.abs(old.c-c)!==1){
-  selected={r,c};render();return;
- }
- selected=null;
- swap(old.r,old.c,r,c);
-}
-
-function swap(r1,c1,r2,c2){
- [board[r1][c1],board[r2][c2]]=
- [board[r2][c2],board[r1][c1]];
- const matches=findMatches();
- if(matches.size===0){
-  [board[r1][c1],board[r2][c2]]=
-  [board[r2][c2],board[r1][c1]];
-  el("message").textContent="No match! Try another move.";
-  render();return;
- }
- moves--;
- busy=true;
- render();
- setTimeout(()=>resolveMatches(),180);
-}
-
 function findMatches(){
  const found=new Set();
  for(let r=0;r<SIZE;r++){
@@ -1001,8 +969,6 @@ function findMatches(){
  }
  return found;
 }
-
-
 
 function resolveMatches(){
  if(finished)return;
