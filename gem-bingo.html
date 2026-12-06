@@ -519,6 +519,13 @@ function triggerBoom(size){
  
  function startGame(){
  el("startScreen").classList.add("hidden");
+ el("gameOverScreen").classList.add("hidden");
+ startLevel();
+ }
+ 
+ function restartGame(){
+ level=1;
+ el("gameOverScreen").classList.add("hidden");
  startLevel();
 }
  
@@ -544,14 +551,16 @@ gameTimer=setInterval(()=>{
  updateTimer();
 
  if(timeLeft<=0){
-  timeLeft=0;
-  updateTimer();
-  finished=true;
-  busy=true;
-  clearInterval(gameTimer);
-  el("message").textContent="⏰ TIME'S UP!";
-  el("levelup").textContent="FINAL SCORE: "+score;
-render();
+ timeLeft=0;
+ updateTimer();
+ finished=true;
+ busy=true;
+ clearInterval(gameTimer);
+ el("message").textContent="";
+ el("levelup").textContent="";
+ render();
+ showGameOver();
+  render();
  }
 },1000);
  board=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
