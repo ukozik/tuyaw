@@ -537,15 +537,34 @@ body.ultimate{
  <div id="seatStatus" class="seat-status">
   Hindi ka pa nakaupo sa seat
  </div>
+</div>
 
- <div id="seatControls" class="seat-controls hidden">
-  <button id="muteButton" onclick="toggleMute()">🎤 UNMUTE</button>
-  <button onclick="leaveSeat()">LEAVE SEAT</button>
+<!-- TUYAW PROFILE POPUP -->
+<div id="profileModal" class="profile-modal hidden">
+ <div class="profile-card">
+  <img id="profileModalPicture"
+       class="profile-picture"
+       alt="Profile Picture">
+
+  <div id="profileModalName" class="profile-name">
+   PLAYER NAME
+  </div>
+
+  <div id="profileModalSeat" class="profile-seat">
+   Seat 1
+  </div>
+
+  <div class="profile-actions">
+   <button onclick="setMute(false)">UNMUTE</button>
+   <button onclick="setMute(true)">MUTE</button>
+   <button onclick="leaveSeat()">LEAVE SEAT</button>
+  </div>
  </div>
 </div>
 
- <div id="message"></div>
+<div id="message"></div>
 <div id="levelup"></div>
+
  
 <div class="chat-box">
 
