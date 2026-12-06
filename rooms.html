@@ -208,6 +208,31 @@ body{
 .chat-input{
  flex-shrink:0;
  }
+ .topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:10px;
+ margin-bottom:15px;
+}
+
+.logo{
+ color:#d4a0ff;
+ font-size:18px;
+ font-weight:bold;
+}
+
+.small-room-id{
+ color:#b99bd2;
+ font-size:10px;
+ margin-top:5px;
+ }
+ .room-home-link{
+ color:#d4a0ff;
+ font-size:18px;
+ font-weight:bold;
+ text-decoration:none;
+ }
 </style>
 </head>
 
@@ -215,31 +240,18 @@ body{
 <div class="container">
 
  <div class="topbar">
-  <div class="logo">🏠 WELCOME TO MY ROOM</div> 
+  <div>
+    <a href="room-settings.html" class="room-home-link">
+      🏠 WELCOME TO MY ROOM
+    </a>
+
+    <div class="small-room-id">
+      ROOM ID: <span id="roomId">TUYAW-0001</span>
+    </div>
+  </div>
+
   <a href="index.html" class="back">← HOME</a>
 </div>
-
- <div class="room-card">
-
-  <h2 id="roomName">🏠 MY ROOM</h2>
-
-  <div class="room-name-edit">
-    <input id="roomNameInput" maxlength="30"
-           placeholder="Enter room name">
-    <button onclick="saveRoomName()">SAVE</button>
-  </div>
-
-  <div class="room-info">WELCOME TO YOUR PERSONAL ROOM</div>
-
-  <div class="room-id">
-    ROOM ID: <span id="roomId">TUYAW-0001</span>
-  </div>
-
-  <div class="room-info">
-    ROOM HOST: <span id="hostName">PLAYER</span>
-  </div>
-
- </div>
 
  <h3 class="seat-title">🎤 VOICE ROOM — 8 SEATS</h3>
 
