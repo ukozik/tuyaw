@@ -175,6 +175,7 @@ main{
  cursor:pointer;
  user-select:none;
  box-shadow:inset 0 0 8px #ffffff12;
+ touch-action:none;
 }
 .gem.selected{
  outline:3px solid #fff;
@@ -896,7 +897,35 @@ function startLevel(){
    }
 
    cell.setAttribute("aria-label","Gem");
-   cell.onclick=()=>tap(r,c);
+   let startX=0;
+let startY=0;
+
+cell.onpointerdown=(e)=>{
+ startX=e.clientX;
+ startY=e.clientY;
+ cell.setPointerCapture(e.pointerId);
+};
+
+cell.onpointerup=(e)=>{
+ const dx=e.clientX-startX;
+ const dy=e.clientY-startY;
+
+ if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+
+ let nr=r;
+ let nc=c;
+
+ if(Math.abs(dx)>Math.abs(dy)){
+  nc+=dx>0?1:-1;
+ }else{
+  nr+=dy>0?1:-1;
+ }
+
+ if(nr<0||nr>=SIZE||nc<0||nc>=SIZE)return;
+
+ selected=null;
+ swap(r,c,nr,nc);
+};
    root.appendChild(cell);
   }
  }
