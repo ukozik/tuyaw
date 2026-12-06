@@ -907,6 +907,58 @@ el("message").addEventListener("click",()=>{
  if(finished&&levelWon)nextLevel();
 });
  
+ // TUYAW SEAT LAYOUT
+let mySeat=null;
+let isMuted=true;
+
+function selectSeat(index){
+ if(mySeat!==null){
+  el("message").textContent="Leave your current seat first.";
+  return;
+ }
+
+ mySeat=index;
+ isMuted=true;
+
+ updateSeatLayout();
+}
+
+function toggleMute(){
+ if(mySeat===null)return;
+
+ isMuted=!isMuted;
+
+ el("muteButton").textContent=
+  isMuted?"🎤 UNMUTE":"🔇 MUTE";
+}
+
+function leaveSeat(){
+ if(mySeat===null)return;
+
+ mySeat=null;
+ isMuted=true;
+
+ updateSeatLayout();
+}
+
+function updateSeatLayout(){
+ document.querySelectorAll(".voice-seat").forEach((seat,index)=>{
+  seat.classList.toggle("active",index===mySeat);
+  seat.textContent=index===mySeat?"👤":"+";
+ });
+
+ el("seatStatus").textContent=
+  mySeat===null
+  ?"Hindi ka pa nakaupo sa seat"
+  :"Nakaupo ka sa Seat "+(mySeat+1);
+
+ el("seatControls").classList.toggle(
+  "hidden",mySeat===null
+ );
+
+ el("muteButton").textContent="🎤 UNMUTE";
+ }
+ 
 // TUYAW LOCAL CHAT
 function loadChat(){
  const messages=JSON.parse(
