@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080410">
+<title>TUYAW - My Profile</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080410;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+
+.container{
+ max-width:480px;
+ margin:auto;
+}
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+}
+
+.logo{
+ color:#d4a0ff;
+ font-size:23px;
+ font-weight:bold;
+}
+
+.back{
+ color:white;
+ text-decoration:none;
+ background:#251438;
+ padding:10px 15px;
+ border-radius:9px;
+}
+
+.profile-card{
+ text-align:center;
+ background:linear-gradient(145deg,#24123b,#120a20);
+ border:1px solid #743bb0;
+ border-radius:20px;
+ padding:25px 15px;
+ box-shadow:0 0 20px #6e2ba533;
+}
+
+.avatar{
+ width:90px;
+ height:90px;
+ margin:auto;
+ border-radius:50%;
+ background:#49246b;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:45px;
+ border:3px solid #c58aff;
+}
+
+.profile-card h2{
+ margin:13px 0 5px;
+ color:#e5caff;
+}
+
+.member{
+ color:#a98cc4;
+ font-size:12px;
+}
+
+.wallet{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:18px 0;
+}
+
+.wallet-card{
+ background:#1b1029;
+ border:1px solid #563477;
+ border-radius:13px;
+ padding:17px 8px;
+ text-align:center;
+}
+
+.wallet-card p{
+ color:#b99bd2;
+ font-size:12px;
+ margin:0 0 8px;
+}
+
+.wallet-card strong{
+ font-size:23px;
+ color:#e5caff;
+}
+
+.menu{
+ display:grid;
+ gap:10px;
+ margin-top:20px;
+}
+
+.menu a{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:17px;
+ background:#1b1029;
+ border:1px solid #39234f;
+ border-radius:12px;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.menu a span{
+ font-size:22px;
+}
+
+.section-title{
+ color:#d4a0ff;
+ margin-top:25px;
+}
+
+.notice{
+ margin-top:20px;
+ padding:13px;
+ border-radius:10px;
+ background:#21152d;
+ color:#ad95c2;
+ font-size:11px;
+ text-align:center;
+ line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="header">
+  <div class="logo">🎮 TUYAW</div>
+  <a href="index.html" class="back">← HOME</a>
+ </div>
+
+ <div class="profile-card">
+  <div class="avatar">👤</div>
+  <h2>PLAYER NAME</h2>
+  <div class="member">TUYAW MEMBER</div>
+ </div>
+
+ <h3 class="section-title">MY WALLET</h3>
+
+ <div class="wallet">
+  <div class="wallet-card">
+   <p>🪙 MY COINS</p>
+   <strong id="coins">1,000</strong>
+  </div>
+
+  <div class="wallet-card">
+   <p>🎁 GIFT EARNINGS</p>
+   <strong id="earnings">250</strong>
+  </div>
+ </div>
+
+ <h3 class="section-title">MY ACCOUNT</h3>
+
+ <div class="menu">
+  <a href="javascript:void(0)">
+   <span>🛍️</span> COIN STORE
+  </a>
+
+  <a href="javascript:void(0)">
+   <span>🎁</span> MY GIFTS
+  </a>
+
+  <a href="javascript:void(0)">
+   <span>💰</span> EARNINGS DASHBOARD
+  </a>
+
+  <a href="javascript:void(0)">
+   <span>📜</span> TRANSACTION HISTORY
+  </a>
+
+  <a href="javascript:void(0)">
+   <span>⚙️</span> ACCOUNT SETTINGS
+  </a>
+ </div>
+
+ <div class="notice">
+  TUYAW DEMO WALLET<br>
+  All displayed balances are virtual demo credits.
+  They have no cash value and cannot be withdrawn.
+ </div>
+
+</div>
+</body>
+</html>
