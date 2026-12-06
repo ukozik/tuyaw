@@ -529,6 +529,11 @@ function triggerBoom(size){
  startLevel();
 }
  
+ function showGameOver(){
+ el("finalScore").textContent="FINAL SCORE: "+score;
+ el("gameOverScreen").classList.remove("hidden");
+ }
+ 
 function startLevel(){
  score=0;
  moves=Math.max(15,25-Math.floor((level-1)/10));
@@ -560,7 +565,6 @@ gameTimer=setInterval(()=>{
  el("levelup").textContent="";
  render();
  showGameOver();
-  render();
  }
 },1000);
  board=Array.from({length:SIZE},()=>Array(SIZE).fill(0));
