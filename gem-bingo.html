@@ -473,6 +473,9 @@ let countdownInterval=null;
 const el=id=>document.getElementById(id);
 const randomGem=()=>Math.floor(Math.random()*symbols.length);
 
+let explodingCells=new Set();
+let animateBoard=false;
+ 
  function updateTimer(){
  let minutes=Math.floor(timeLeft/60);
  let seconds=timeLeft%60;
