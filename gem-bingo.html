@@ -937,6 +937,29 @@ function render(){
 
  animateBoard=false;
 }
+  
+function swap(r1,c1,r2,c2){
+ [board[r1][c1],board[r2][c2]]=
+ [board[r2][c2],board[r1][c1]];
+
+ const matches=findMatches();
+
+ if(matches.size===0){
+  [board[r1][c1],board[r2][c2]]=
+  [board[r2][c2],board[r1][c1]];
+
+  el("message").textContent="No match! Try another move.";
+  render();
+  return;
+ }
+
+ moves--;
+ busy=true;
+ render();
+
+ setTimeout(()=>resolveMatches(),180);
+}
+  
 
 function findMatches(){
  const found=new Set();
