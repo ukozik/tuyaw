@@ -291,89 +291,82 @@ body{
 
 </div>
 
+
 <script>
-const playerName=localStorage.getItem("tuyaw_name") || '"PLAYER NAME"';
-const roomId=localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
+const playerName =
+  localStorage.getItem("tuyaw_name") || '"PLAYER NAME"';
 
-document.getElementById("hostName").textContent=
- playerName.replace(/^"|"$/g,"");
+const roomId =
+  localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
 
-document.getElementById("roomId").textContent=roomId;
+// Room title from Room Settings
+document.getElementById("roomTitle").textContent =
+  localStorage.getItem("tuyaw_room_name") || "WELCOME TO MY ROOM";
 
-let mySeat=null;
+// Room ID
+document.getElementById("roomId").textContent = roomId;
+
+let mySeat = null;
 
 function takeSeat(index){
- if(mySeat!==null){
-  alert("Leave your current seat first.");
-  return;
- }
+  if(mySeat !== null){
+    alert("Leave your current seat first.");
+    return;
+  }
 
- mySeat=index;
- renderSeats();
+  mySeat = index;
+  renderSeats();
 }
 
 function leaveSeat(){
- if(mySeat===null){
-  alert("You are not seated.");
-  return;
- }
+  if(mySeat === null){
+    alert("You are not seated.");
+    return;
+  }
 
- mySeat=null;
- renderSeats();
+  mySeat = null;
+  renderSeats();
 }
 
 function renderSeats(){
- document.querySelectorAll(".seat").forEach((seat,index)=>{
-  if(index===mySeat){
-   seat.classList.add("occupied");
-   seat.innerHTML="👤<small>YOU</small>";
-  }else{
-   seat.classList.remove("occupied");
-   seat.textContent="+";
-  }
- });
+  document.querySelectorAll(".seat").forEach((seat,index)=>{
+    if(index === mySeat){
+      seat.classList.add("occupied");
+      seat.innerHTML = "👤<small>YOU</small>";
+    }else{
+      seat.classList.remove("occupied");
+      seat.textContent = "+";
+    }
+  });
 }
 
 function sendMessage(){
- const input=document.getElementById("chatInput");
- const message=input.value.trim();
+  const input = document.getElementById("chatInput");
+  const message = input.value.trim();
 
- if(!message)return;
+  if(!message) return;
 
- const row=document.createElement("div");
- row.className="message";
+  const row = document.createElement("div");
+  row.className = "message";
 
- const name=document.createElement("strong");
- name.textContent=playerName.replace(/^"|"$/g,"")+": ";
+  const name = document.createElement("strong");
+  name.textContent = playerName.replace(/^"|"$/g,"") + ": ";
 
- row.appendChild(name);
- row.appendChild(document.createTextNode(message));
+  row.appendChild(name);
+  row.appendChild(document.createTextNode(message));
 
- document.getElementById("messages").appendChild(row);
- document.getElementById("messages").scrollTop=
- document.getElementById("messages").scrollHeight;
- 
- input.value="";
+  const messages = document.getElementById("messages");
+  messages.appendChild(row);
+  messages.scrollTop = messages.scrollHeight;
+
+  input.value = "";
 }
 
 document.getElementById("chatInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+  if(e.key === "Enter") sendMessage();
 });
- document.getElementById("messages").appendChild(row);
- document.getElementById("messages").scrollTop=
- document.getElementById("messages").scrollHeight;
- document.getElementById("roomTitle").textContent =
- localStorage.getItem("tuyaw_room_name") || "WELCOME TO MY ROOM";
- input.value="";
-}
-document.getElementById("roomTitle").textContent =
- localStorage.getItem("tuyaw_room_name") || "WELCOME TO MY ROOM";
- 
-document.getElementById("chatInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
-});
-
 </script>
+
 
 </body>
 </html>
