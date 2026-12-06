@@ -223,17 +223,42 @@ body{
    <span>🎨</span> CHANGE AVATAR
   </button>
 
+  <div class="menu">
+
   <button onclick="togglePanel('historyPanel');showHistory()">
-   <span>📜</span> TRANSACTION HISTORY
+    <span>📜</span> TRANSACTION HISTORY
   </button>
- </div>
 
- <div class="panel" id="editPanel">
-  <h3>Edit Player Name</h3>
-  <input id="nameInput" maxlength="20" placeholder="Enter player name">
-  <button class="action-btn" onclick="saveName()">SAVE NAME</button>
- </div>
+  <button onclick="togglePanel('giftsPanel')">
+    <span>🎁</span> GIFT STORE
+  </button>
 
+</div>
+
+<div class="panel" id="giftsPanel">
+  <h3>🎁 TUYAW GIFT STORE</h3>
+  <p>Choose a virtual gift to send.</p>
+
+  <label>Recipient Name</label>
+  <input id="recipientName" maxlength="20"
+         placeholder="Enter player name">
+
+  <div class="history-item">
+    🌹 Rose — 50 coins
+    <button class="action-btn" onclick="sendGift('Rose',50)">SEND GIFT</button>
+  </div>
+
+  <div class="history-item">
+    💎 Diamond — 100 coins
+    <button class="action-btn" onclick="sendGift('Diamond',100)">SEND GIFT</button>
+  </div>
+
+  <div class="history-item">
+    👑 Crown — 250 coins
+    <button class="action-btn" onclick="sendGift('Crown',250)">SEND GIFT</button>
+  </div>
+</div>
+  
  <div class="panel" id="avatarPanel">
   <h3>Choose Avatar</h3>
   <div class="emoji-list">
@@ -341,7 +366,49 @@ function showHistory(){
   list.appendChild(row);
  });
 }
+function sendGift(giftName,cost){
+ const recipient=document
+  .getElementById("recipientName")
+  .value.trim();
 
+ if(!recipient){
+  alert("Enter a recipient name first.");
+  return;
+ }
+
+ if(recipient.toLowerCase()===player.name.toLowerCase()){
+  alert("Choose another recipient name.");
+  return;
+ }
+
+ if(player.coins<cost){
+  alert("Not enough demo coins!");
+  return;
+ }
+
+ const confirmed=confirm(
+  "Send "+giftName+" to "+recipient+
+  " for "+cost+" demo coins?"
+ );
+
+ if(!confirmed)return;
+
+ player.coins-=cost;
+
+ player.history.unshift(
+  "🎁 Sent "+giftName+" to "+recipient+
+  " — "+cost+" demo coins"
+ );
+
+ saveData();
+renderProfile();
+showHistory();
+
+document.getElementById("recipientName").value="";
+document.getElementById("giftsPanel").classList.remove("show");
+
+alert("Demo gift recorded!");
+  }
 renderProfile();
 </script>
 
