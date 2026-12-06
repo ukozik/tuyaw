@@ -384,6 +384,76 @@ body.ultimate{
 .seat-controls.hidden{
  display:none !important;
  }
+ 
+/* TUYAW PROFILE POPUP */
+.profile-modal{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:rgba(0,0,0,.85);
+ padding:20px;
+}
+
+.profile-modal.hidden{
+ display:none !important;
+}
+
+.profile-card{
+ width:100%;
+ max-width:340px;
+ background:#1b1030;
+ border:1px solid #9148c9;
+ border-radius:18px;
+ padding:24px 15px;
+ text-align:center;
+}
+
+.profile-picture{
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ object-fit:cover;
+ margin:0 auto 10px;
+}
+
+.profile-name{
+ color:white;
+ font-size:19px;
+ font-weight:bold;
+ margin-bottom:5px;
+}
+
+.profile-seat{
+ color:#c9a8ff;
+ font-size:12px;
+ margin-bottom:22px;
+}
+
+.profile-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ white-space:nowrap;
+}
+
+.profile-actions button{
+ background:none;
+ border:none;
+ box-shadow:none;
+ color:#d4a0ff;
+ font-size:12px;
+ font-weight:bold;
+ padding:5px 0;
+ cursor:pointer;
+}
+
+.profile-actions button:last-child{
+ color:#ff7895;
+ }
 </style>
 </head>
 <body>
