@@ -468,6 +468,7 @@ let levelWon=false;
 let finished=false;
 let timeLeft=120;
 let gameTimer=null;
+let countdownInterval=null;
 
 const el=id=>document.getElementById(id);
 const randomGem=()=>Math.floor(Math.random()*symbols.length);
