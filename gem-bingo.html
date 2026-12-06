@@ -907,11 +907,19 @@ el("message").addEventListener("click",()=>{
  if(finished&&levelWon)nextLevel();
 });
  
- // TUYAW SEAT LAYOUT
+
+// TUYAW SEAT LAYOUT
 let mySeat=null;
 let isMuted=true;
+let showSeatControls=false;
 
 function selectSeat(index){
+ if(mySeat===index){
+  showSeatControls=!showSeatControls;
+  updateSeatLayout();
+  return;
+ }
+
  if(mySeat!==null){
   el("message").textContent="Leave your current seat first.";
   return;
@@ -919,6 +927,7 @@ function selectSeat(index){
 
  mySeat=index;
  isMuted=true;
+ showSeatControls=false;
 
  updateSeatLayout();
 }
@@ -937,6 +946,7 @@ function leaveSeat(){
 
  mySeat=null;
  isMuted=true;
+ showSeatControls=false;
 
  updateSeatLayout();
 }
@@ -953,11 +963,13 @@ function updateSeatLayout(){
   :"Nakaupo ka sa Seat "+(mySeat+1);
 
  el("seatControls").classList.toggle(
-  "hidden",mySeat===null
+  "hidden",!(mySeat!==null && showSeatControls)
  );
 
- el("muteButton").textContent="🎤 UNMUTE";
- }
+ el("muteButton").textContent=
+  isMuted?"🎤 UNMUTE":"🔇 MUTE";
+}
+
  
 // TUYAW LOCAL CHAT
 function loadChat(){
