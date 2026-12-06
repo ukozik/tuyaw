@@ -869,7 +869,8 @@ function startLevel(){
   }
  },1000);
 }
- function render(){
+ 
+function render(){
  el("level").textContent=level;
  el("score").textContent=score;
  el("goal").textContent="TARGET: "+target+" POINTS";
@@ -897,53 +898,45 @@ function startLevel(){
    }
 
    cell.setAttribute("aria-label","Gem");
+
    let startX=0;
-let startY=0;
+   let startY=0;
 
-cell.onpointerdown=(e)=>{
-  cell.onpointerup=(e)=>{
- if(busy||finished)return;
+   cell.onpointerdown=(e)=>{
+    startX=e.clientX;
+    startY=e.clientY;
+    cell.setPointerCapture(e.pointerId);
+   };
 
- const dx=e.clientX-startX;
- startX=e.clientX;
- startY=e.clientY;
- cell.setPointerCapture(e.pointerId);
-};
-cell.onpointerdown=(e)=>{
- startX=e.clientX;
- startY=e.clientY;
- cell.setPointerCapture(e.pointerId);
-};
+   cell.onpointerup=(e)=>{
+    if(busy||finished)return;
 
-cell.onpointerup=(e)=>{
- if(busy||finished)return;
+    const dx=e.clientX-startX;
+    const dy=e.clientY-startY;
 
- const dx=e.clientX-startX;
- const dy=e.clientY-startY;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
 
- if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+    let nr=r;
+    let nc=c;
 
- let nr=r;
- let nc=c;
+    if(Math.abs(dx)>Math.abs(dy)){
+     nc+=dx>0?1:-1;
+    }else{
+     nr+=dy>0?1:-1;
+    }
 
- if(Math.abs(dx)>Math.abs(dy)){
-  nc+=dx>0?1:-1;
- }else{
-  nr+=dy>0?1:-1;
- }
+    if(nr<0||nr>=SIZE||nc<0||nc>=SIZE)return;
 
- if(nr<0||nr>=SIZE||nc<0||nc>=SIZE)return;
-
- selected=null;
- swap(r,c,nr,nc);
-};
+    selected=null;
+    swap(r,c,nr,nc);
+   };
 
    root.appendChild(cell);
   }
  }
 
  animateBoard=false;
- }
+}
 
 function findMatches(){
  const found=new Set();
