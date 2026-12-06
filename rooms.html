@@ -176,6 +176,38 @@ body{
  font-size:11px;
  line-height:1.6;
 }
+ .topbar,
+.room-card,
+.seat-title,
+.seats,
+.controls{
+ flex-shrink:0;
+}
+
+.chat{
+ flex:1;
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+ margin-top:15px;
+ overflow:hidden;
+}
+
+.chat h3{
+ flex-shrink:0;
+}
+
+.messages{
+ flex:1;
+ min-height:0;
+ height:auto;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+
+.chat-input{
+ flex-shrink:0;
+ }
 </style>
 </head>
 
