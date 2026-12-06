@@ -446,6 +446,9 @@ let finished=false;
 let timeLeft=120;
 let gameTimer=null;
  
+ function randomGem(){
+ return Math.floor(Math.random()*symbols.length);
+ }
 
 const el=id=>document.getElementById(id);
 const randomGem=()=>Math.floor(Math.random()*symbols.length);
