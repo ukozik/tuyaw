@@ -296,8 +296,14 @@ body{
 const playerName =
   localStorage.getItem("tuyaw_name") || '"PLAYER NAME"';
 
-const roomId =
-  localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
+let roomId = localStorage.getItem("tuyaw_room_id");
+
+if(!roomId){
+  roomId = "TUYAW-" +
+    Math.random().toString(36).substring(2,8).toUpperCase();
+
+  localStorage.setItem("tuyaw_room_id",roomId);
+}
 
 // Room title from Room Settings
 document.getElementById("roomTitle").textContent =
