@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080410">
+<title>TUYAW - My Room</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:15px;
+ background:#080410;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{max-width:600px;margin:auto}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+.logo{color:#d4a0ff;font-size:22px;font-weight:bold}
+
+.back{
+ color:white;
+ text-decoration:none;
+ background:#251438;
+ padding:10px 14px;
+ border-radius:9px;
+}
+
+.room-card{
+ background:linear-gradient(145deg,#24123b,#120a20);
+ border:1px solid #743bb0;
+ border-radius:17px;
+ padding:20px;
+ text-align:center;
+}
+
+.room-card h2{color:#e5caff;margin:5px}
+
+.room-info{
+ color:#b99bd2;
+ font-size:12px;
+ margin:10px 0;
+}
+
+.room-id{
+ background:#10091a;
+ padding:10px;
+ border-radius:8px;
+ color:#d4a0ff;
+ font-weight:bold;
+}
+
+.seat-title{
+ color:#d4a0ff;
+ margin:25px 0 12px;
+}
+
+.seats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+}
+
+.seat{
+ aspect-ratio:1;
+ max-width:95px;
+ width:100%;
+ justify-self:center;
+ border-radius:50%;
+ border:2px solid #68418a;
+ background:#241438;
+ color:#d4a0ff;
+ font-size:27px;
+ cursor:pointer;
+}
+
+.seat.occupied{
+ background:#7138a5;
+ border-color:#d4a0ff;
+ color:white;
+}
+
+.seat small{
+ display:block;
+ font-size:9px;
+ margin-top:4px;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ margin-top:18px;
+}
+
+.controls button,.send-btn{
+ border:0;
+ border-radius:9px;
+ padding:12px 16px;
+ background:#813dc0;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.controls button:last-child{background:#54266f}
+
+.chat{
+ margin-top:25px;
+ background:#1b1029;
+ border:1px solid #563477;
+ border-radius:14px;
+ padding:15px;
+}
+
+.chat h3{color:#d4a0ff;margin-top:0}
+
+.messages{
+ height:180px;
+ overflow-y:auto;
+ background:#10091a;
+ border-radius:9px;
+ padding:10px;
+ margin-bottom:10px;
+}
+
+.message{
+ font-size:13px;
+ margin-bottom:10px;
+ overflow-wrap:anywhere;
+}
+
+.chat-input{
+ display:flex;
+ gap:7px;
+}
+
+.chat-input input{
+ flex:1;
+ min-width:0;
+ padding:12px;
+ border-radius:8px;
+ border:1px solid #71469a;
+ background:#10091a;
+ color:white;
+}
+
+.notice{
+ margin-top:18px;
+ text-align:center;
+ color:#a98cc4;
+ font-size:11px;
+ line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="topbar">
+  <div class="logo">🎮 TUYAW</div>
+  <a href="index.html" class="back">← HOME</a>
+ </div>
+
+ <div class="room-card">
+  <h2>🏠 MY ROOM</h2>
+  <div class="room-info">WELCOME TO YOUR PERSONAL ROOM</div>
+  <div class="room-id">ROOM ID: <span id="roomId">TUYAW-0001</span></div>
+  <div class="room-info">ROOM HOST: <span id="hostName">PLAYER</span></div>
+ </div>
+
+ <h3 class="seat-title">🎤 VOICE ROOM — 8 SEATS</h3>
+
+ <div class="seats" id="seats">
+  <button class="seat" onclick="takeSeat(0)">+</button>
+  <button class="seat" onclick="takeSeat(1)">+</button>
+  <button class="seat" onclick="takeSeat(2)">+</button>
+  <button class="seat" onclick="takeSeat(3)">+</button>
+  <button class="seat" onclick="takeSeat(4)">+</button>
+  <button class="seat" onclick="takeSeat(5)">+</button>
+  <button class="seat" onclick="takeSeat(6)">+</button>
+  <button class="seat" onclick="takeSeat(7)">+</button>
+ </div>
+
+ <div class="controls">
+  <button onclick="leaveSeat()">LEAVE SEAT</button>
+ </div>
+
+ <div class="chat">
+  <h3>💬 ROOM CHAT</h3>
+  <div class="messages" id="messages">
+   <div class="message">🎮 Welcome to your TUYAW room!</div>
+  </div>
+
+  <div class="chat-input">
+   <input id="chatInput" maxlength="200"
+          placeholder="Type a message...">
+   <button class="send-btn" onclick="sendMessage()">SEND</button>
+  </div>
+ </div>
+
+ <div class="notice">
+  TUYAW ROOM DEMO<br>
+  Seats and chat currently work on this browser only.
+  Live online players and actual voice communication are not connected yet.
+ </div>
+
+</div>
+
+<script>
+const playerName=localStorage.getItem("tuyaw_name") || '"PLAYER NAME"';
+const roomId=localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
+
+document.getElementById("hostName").textContent=
+ playerName.replace(/^"|"$/g,"");
+
+document.getElementById("roomId").textContent=roomId;
+
+let mySeat=null;
+
+function takeSeat(index){
+ if(mySeat!==null){
+  alert("Leave your current seat first.");
+  return;
+ }
+
+ mySeat=index;
+ renderSeats();
+}
+
+function leaveSeat(){
+ if(mySeat===null){
+  alert("You are not seated.");
+  return;
+ }
+
+ mySeat=null;
+ renderSeats();
+}
+
+function renderSeats(){
+ document.querySelectorAll(".seat").forEach((seat,index)=>{
+  if(index===mySeat){
+   seat.classList.add("occupied");
+   seat.innerHTML="👤<small>YOU</small>";
+  }else{
+   seat.classList.remove("occupied");
+   seat.textContent="+";
+  }
+ });
+}
+
+function sendMessage(){
+ const input=document.getElementById("chatInput");
+ const message=input.value.trim();
+
+ if(!message)return;
+
+ const row=document.createElement("div");
+ row.className="message";
+
+ const name=document.createElement("strong");
+ name.textContent=playerName.replace(/^"|"$/g,"")+": ";
+
+ row.appendChild(name);
+ row.appendChild(document.createTextNode(message));
+
+ document.getElementById("messages").appendChild(row);
+ document.getElementById("messages").scrollTop=
+  document.getElementById("messages").scrollHeight;
+
+ input.value="";
+}
+
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+</script>
+
+</body>
+</html>
