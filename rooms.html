@@ -242,8 +242,8 @@ body{
  <div class="topbar">
   <div>
     <a href="room-settings.html" class="room-home-link">
-      🏠 WELCOME TO MY ROOM
-    </a>
+  🏠 <span id="roomTitle">WELCOME TO MY ROOM</span>
+</a>
 
     <div class="small-room-id">
       ROOM ID: <span id="roomId">TUYAW-0001</span>
@@ -351,14 +351,28 @@ function sendMessage(){
 
  document.getElementById("messages").appendChild(row);
  document.getElementById("messages").scrollTop=
-  document.getElementById("messages").scrollHeight;
-
+ document.getElementById("messages").scrollHeight;
+ 
  input.value="";
 }
 
 document.getElementById("chatInput").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
+ document.getElementById("messages").appendChild(row);
+ document.getElementById("messages").scrollTop=
+ document.getElementById("messages").scrollHeight;
+ document.getElementById("roomTitle").textContent =
+ localStorage.getItem("tuyaw_room_name") || "WELCOME TO MY ROOM";
+ input.value="";
+}
+document.getElementById("roomTitle").textContent =
+ localStorage.getItem("tuyaw_room_name") || "WELCOME TO MY ROOM";
+ 
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
 </script>
 
 </body>
