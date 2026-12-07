@@ -305,7 +305,7 @@ document.getElementById("roomTitle").textContent =
 document.getElementById("roomId").textContent = roomId;
 
  // Load selected seat count
-const allowedSeats = [8, 10, 12, 16];
+const allowedSeats = [8, 10, 12, 18];
 
 let seatCount = Number(
   localStorage.getItem("tuyaw_seat_count") || 8
@@ -319,8 +319,14 @@ if(!allowedSeats.includes(seatCount)){
 document.getElementById("seatTitle").textContent =
   "🎤 VOICE ROOM — " + seatCount + " SEATS";
 
-// Create seats
+// Create seats with automatic layout
 const seatsContainer = document.getElementById("seats");
+
+let columns = seatCount === 8 ? 4 :
+              seatCount === 10 ? 5 : 6;
+
+seatsContainer.style.gridTemplateColumns =
+  `repeat(${columns}, 1fr)`;
 
 for(let i = 0; i < seatCount; i++){
   const seat = document.createElement("button");
