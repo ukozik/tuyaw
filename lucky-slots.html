@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d24">
+<title>TUYAW LUCKY SLOTS</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+ width:100%;
+ min-height:100%;
+ margin:0;
+}
+
+body{
+ background:#090611;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:10px;
+}
+
+.game{
+ width:100%;
+ min-height:100%;
+ max-width:600px;
+ margin:auto;
+ padding:15px;
+ text-align:center;
+ background:linear-gradient(145deg,#160d24,#302044,#160d24);
+ border:3px ridge #d4af37;
+ border-radius:18px;
+ box-shadow:0 0 20px #d4af3760;
+}
+
+h1{
+ color:#f3d47c;
+ margin:5px 0;
+ text-shadow:0 0 12px #d4af37;
+}
+
+.sub{color:#d8c4ec;font-size:13px}
+
+.stats{
+ display:flex;
+ justify-content:space-around;
+ gap:10px;
+ margin:18px 0;
+}
+
+.stat{
+ flex:1;
+ background:#241432;
+ border:1px solid #a879d5;
+ border-radius:10px;
+ padding:10px 5px;
+}
+
+.stat small{
+ display:block;
+ color:#d8c4ec;
+}
+
+.stat strong{
+ display:block;
+ font-size:22px;
+ color:#f3d47c;
+ margin-top:5px;
+}
+
+.reels{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ grid-template-rows:repeat(3,1fr);
+ gap:7px;
+ width:100%;
+ padding:12px;
+ border:4px ridge #d4af37;
+ border-radius:18px;
+ background:linear-gradient(145deg,#180d2c,#38204e,#180d2c);
+ box-shadow:0 0 0 3px #704a16,
+ 0 0 18px #d4af3780,
+ inset 0 0 20px #d4af3740;
+}
+
+.reel{
+ aspect-ratio:1;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(145deg,#fff7dc,#e5d2a0);
+ border:2px solid #c9a34a;
+ border-radius:10px;
+ font-size:clamp(25px,8vw,48px);
+ color:#24102f;
+ box-shadow:inset 0 0 10px #8b691b55;
+}
+
+.reel.spinning{
+ animation:shake .12s infinite alternate;
+}
+
+@keyframes shake{
+ from{transform:translateY(-3px)}
+ to{transform:translateY(3px)}
+}
+
+button{
+ width:100%;
+ border:2px solid #f3d47c;
+ border-radius:12px;
+ padding:14px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ background:linear-gradient(135deg,#b8860b,#f3d47c,#b8860b);
+ color:#24102f;
+ margin-top:15px;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+#message{
+ min-height:25px;
+ color:#f3d47c;
+ font-weight:bold;
+ margin:15px 0;
+}
+
+.rules{
+ color:#d8c4ec;
+ font-size:12px;
+ line-height:1.7;
+}
+
+.back{
+ display:block;
+ color:#f3d47c;
+ text-decoration:none;
+ margin-top:15px;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+<div class="game">
+
+<h1>👑 LUCKY SLOTS</h1>
+<p class="sub">ROYAL EDITION • 3 ROWS × 5 COLUMNS</p>
+
+<div class="stats">
+ <div class="stat">
+  <small>SCORE</small>
+  <strong id="score">0</strong>
+ </div>
+ <div class="stat">
+  <small>HIGH SCORE</small>
+  <strong id="highScore">0</strong>
+ </div>
+</div>
+
+<div class="reels" id="reels">
+ <div class="reel">💎</div>
+ <div class="reel">⭐</div>
+ <div class="reel">🍒</div>
+ <div class="reel">🔮</div>
+ <div class="reel">🍀</div>
+
+ <div class="reel">🍀</div>
+ <div class="reel">💎</div>
+ <div class="reel">🔥</div>
+ <div class="reel">⭐</div>
+ <div class="reel">🍒</div>
+
+ <div class="reel">🔮</div>
+ <div class="reel">🔥</div>
+ <div class="reel">💎</div>
+ <div class="reel">🍀</div>
+ <div class="reel">⭐</div>
+</div>
+
+<button id="spinBtn" onclick="spin()">👑 SPIN LUCKY GRID</button>
+
+<p id="message">Ready? Press SPIN!</p>
+
+<p class="rules">
+ Match 3 symbols in a row = 100 points<br>
+ Match 4 symbols in a row = 200 points<br>
+ Match 5 symbols in a row = 300 points<br>
+ Points are virtual only.
+</p>
+
+<a class="back" href="rooms.html">← BACK TO ROOM</a>
+
+</div>
+
+<script>
+const symbols=["💎","⭐","🍒","🔮","🍀","🔥"];
+const cells=[...document.querySelectorAll(".reel")];
+
+let score=0;
+let spinning=false;
+
+let high=Number(localStorage.getItem("tuyaw_lucky_high")||0);
+document.getElementById("highScore").textContent=high;
+
+function spin(){
+ if(spinning)return;
+
+ spinning=true;
+
+ const button=document.getElementById("spinBtn");
+ const message=document.getElementById("message");
+
+ button.disabled=true;
+ message.textContent="✨ LUCKY GRID SPINNING...";
+
+ cells.forEach(cell=>cell.classList.add("spinning"));
+
+ let stopped=0;
+
+ cells.forEach((cell,index)=>{
+  let ticks=0;
+
+  const timer=setInterval(()=>{
+   cell.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+   ticks++;
+
+   if(ticks>=12+(index%5)*3){
+    clearInterval(timer);
+    cell.classList.remove("spinning");
+    stopped++;
+
+    if(stopped===15){
+     finishSpin();
+    }
+   }
+  },80);
+ });
+}
+
+function finishSpin(){
+ let points=0;
+ let matches=0;
+
+ // Check horizontal rows
+ for(let row=0;row<3;row++){
+  const start=row*5;
+  let count=1;
+
+  for(let col=1;col<5;col++){
+   if(cells[start+col].textContent===cells[start+col-1].textContent){
+    count++;
+   }else{
+    if(count>=3){
+     matches++;
+     points+=count===3?100:count===4?200:300;
+    }
+    count=1;
+   }
+  }
+
+  if(count>=3){
+   matches++;
+   points+=count===3?100:count===4?200:300;
+  }
+ }
+
+ // Check vertical columns
+ for(let col=0;col<5;col++){
+  let count=1;
+
+  for(let row=1;row<3;row++){
+   const current=row*5+col;
+   const previous=(row-1)*5+col;
+
+   if(cells[current].textContent===cells[previous].textContent){
+    count++;
+   }else{
+    if(count>=3){
+     matches++;
+     points+=100;
+    }
+    count=1;
+   }
+  }
+
+  if(count>=3){
+   matches++;
+   points+=100;
+  }
+ }
+
+ score+=points;
+ document.getElementById("score").textContent=score;
+
+ if(score>high){
+  high=score;
+  localStorage.setItem("tuyaw_lucky_high",high);
+ }
+
+ document.getElementById("highScore").textContent=high;
+
+ const message=document.getElementById("message");
+
+ if(points>0){
+  message.textContent="👑 "+matches+" MATCHES! +"+points+" POINTS!";
+ }else{
+  message.textContent="No match. Try again!";
+ }
+
+ spinning=false;
+ document.getElementById("spinBtn").disabled=false;
+}
+</script>
+
+</body>
+</html>
