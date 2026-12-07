@@ -289,7 +289,13 @@ body{
     </button>
   </div>
 
-  <div id="gamesPanel" style="
+ <div class="notice">
+  TUYAW ROOM DEMO<br>
+  Seats and chat currently work on this browser only.
+  Live online players and actual voice communication are not connected yet.
+ </div>
+ 
+<div id="gamesPanel" style="
     display:none;
     position:absolute;
     top:20px;
@@ -308,22 +314,13 @@ body{
       <h3>🎮 TUYAW GAMES</h3>
       <button type="button" onclick="toggleGames()">✕ CLOSE</button>
     </div>
-
+ 
     <iframe
       src="slots.html"
       title="TUYAW REEL MATCH"
       style="width:100%;height:calc(100% - 55px);border:0;border-radius:10px;background:#090611;">
     </iframe>
   </div>
-</div>
-
-
- <div class="notice">
-  TUYAW ROOM DEMO<br>
-  Seats and chat currently work on this browser only.
-  Live online players and actual voice communication are not connected yet.
- </div>
-
 </div>
 
 
@@ -443,8 +440,28 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{
 });
  function toggleGames(){
   const panel = document.getElementById("gamesPanel");
+  const seats = document.getElementById("seats");
+  const container = document.querySelector(".container");
 
   if(panel.style.display === "none" || panel.style.display === ""){
+    const seatButtons = seats.querySelectorAll(".seat");
+
+    if(seatButtons.length === 0) return;
+
+    const firstSeatTop = seatButtons[0].getBoundingClientRect().top;
+    let firstRowBottom = 0;
+
+    seatButtons.forEach(seat => {
+      const rect = seat.getBoundingClientRect();
+
+      if(Math.abs(rect.top - firstSeatTop) < 3){
+        firstRowBottom = Math.max(firstRowBottom, rect.bottom);
+      }
+    });
+
+    const containerTop = container.getBoundingClientRect().top;
+
+    panel.style.top = (firstRowBottom - containerTop + 8) + "px";
     panel.style.display = "block";
   }else{
     panel.style.display = "none";
