@@ -298,7 +298,7 @@ body{
 <div id="gamesPanel" style="
     display:none;
     position:absolute;
-    top:0px;
+    top:0;
     left:0;
     right:0;
     bottom:0;
@@ -308,19 +308,30 @@ body{
     border-radius:10px;
     padding:12px;
     color:white;
-    overflow:hidden;">
+    overflow:hidden;
+    box-sizing:border-box;
+    flex-direction:column;">
 
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-shrink:0;">
       <h3>🎮 TUYAW GAMES</h3>
       <button type="button" onclick="toggleGames()">✕ CLOSE</button>
     </div>
- 
+
     <iframe
       src="slots.html"
       title="TUYAW REEL MATCH"
-      style="width:100%;height:calc(100% - 55px);border:0;border-radius:10px;background:#090611;">
+      style="
+        width:100%;
+        flex:1;
+        min-height:0;
+        border:0;
+        border-radius:10px;
+        background:#090611;">
     </iframe>
-  </div>
 </div>
 
 
