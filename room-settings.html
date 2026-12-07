@@ -273,7 +273,12 @@ function saveRoomName(){
   "tuyaw_room_password",
   password
  );
-
+ 
+localStorage.setItem(
+ "tuyaw_seat_count",
+ seatCount.value
+);
+ 
  alert("Room name and password successfully saved!");
 }
 </script>
