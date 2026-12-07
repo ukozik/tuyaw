@@ -52,16 +52,29 @@ h1{color:#d9a5ff;margin:5px 0}
  background:#090611;border:2px solid #914bc1;
  border-radius:15px;padding:15px 8px;margin:20px 0;
 }
-.reel{
- width:30%;height:100px;background:#f5edff;color:#24102f;
- border-radius:12px;display:flex;align-items:center;
- justify-content:center;font-size:48px;
- box-shadow:inset 0 0 10px #0003;
+.reels{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ width:100%;
+ background:#090611;
+ border:2px solid #914bc1;
+ border-radius:15px;
+ padding:20px 10px;
+ margin:15px 0;
 }
-.reel.spinning{animation:shake .12s infinite alternate}
-@keyframes shake{
- from{transform:translateY(-3px)}
- to{transform:translateY(3px)}
+
+.reel{
+ flex:1;
+ height:160px;
+ background:#f5edff;
+ color:#24102f;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ box-shadow:inset 0 0 10px #0003;
 }
 button{
  border:0;border-radius:10px;padding:13px 18px;
