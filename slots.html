@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUYAW REEL MATCH</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:#090611;color:white;
+ font-family:Arial,sans-serif;display:flex;justify-content:center;
+ align-items:center;padding:18px;
+}
+.game{
+ width:100%;max-width:430px;text-align:center;
+ background:#160d24;border:1px solid #7435a0;
+ border-radius:20px;padding:22px 16px;
+ box-shadow:0 0 25px #7025a555;
+}
+h1{color:#d9a5ff;margin:5px 0}
+.sub{color:#bda9ce;font-size:13px}
+.stats{display:flex;justify-content:space-around;margin:20px 0}
+.stat{background:#241432;border-radius:10px;padding:10px;min-width:110px}
+.stat small{display:block;color:#c5a8db}
+.stat strong{font-size:22px}
+.reels{
+ display:flex;justify-content:center;gap:10px;
+ background:#090611;border:2px solid #914bc1;
+ border-radius:15px;padding:15px 8px;margin:20px 0;
+}
+.reel{
+ width:30%;height:100px;background:#f5edff;color:#24102f;
+ border-radius:12px;display:flex;align-items:center;
+ justify-content:center;font-size:48px;
+ box-shadow:inset 0 0 10px #0003;
+}
+.reel.spinning{animation:shake .12s infinite alternate}
+@keyframes shake{
+ from{transform:translateY(-3px)}
+ to{transform:translateY(3px)}
+}
+button{
+ border:0;border-radius:10px;padding:13px 18px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+#spinBtn{width:100%;background:#8c42bd;color:white;font-size:18px}
+#spinBtn:disabled{opacity:.5;cursor:not-allowed}
+#message{min-height:25px;color:#e4b8ff;font-weight:bold}
+.back{display:inline-block;margin-top:15px;color:#d7a5ff;text-decoration:none}
+.rules{font-size:12px;color:#bda9ce;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="game">
+ <h1>🎰 TUYAW REEL MATCH</h1>
+ <p class="sub">Match the symbols and collect points!</p>
+
+ <div class="stats">
+  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+  <div class="stat"><small>HIGH SCORE</small><strong id="highScore">0</strong></div>
+ </div>
+
+ <div class="reels">
+  <div class="reel" id="reel1">💎</div>
+  <div class="reel" id="reel2">⭐</div>
+  <div class="reel" id="reel3">🍒</div>
+ </div>
+
+ <button id="spinBtn" onclick="spin()">SPIN 🎯</button>
+ <p id="message">Ready? Press SPIN!</p>
+
+ <p class="rules">
+  3 matching symbols = 100 points<br>
+  2 matching symbols = 25 points<br>
+  No match = 0 points
+ </p>
+
+ <a class="back" href="rooms.html">← BACK TO ROOM</a>
+</div>
+
+<script>
+const symbols=["💎","⭐","🍒","🔮","🍀","🔥"];
+let score=0;
+let spinning=false;
+
+const savedHigh=Number(localStorage.getItem("tuyaw_slots_high")||0);
+document.getElementById("highScore").textContent=savedHigh;
+
+function spin(){
+ if(spinning)return;
+ spinning=true;
+
+ const button=document.getElementById("spinBtn");
+ const message=document.getElementById("message");
+ const reels=[
+  document.getElementById("reel1"),
+  document.getElementById("reel2"),
+  document.getElementById("reel3")
+ ];
+
+ button.disabled=true;
+ message.textContent="Reels spinning...";
+
+ reels.forEach(reel=>reel.classList.add("spinning"));
+
+ let stopped=0;
+ const results=[];
+
+ reels.forEach((reel,index)=>{
+  let ticks=0;
+  const timer=setInterval(()=>{
+   reel.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+   ticks++;
+
+   if(ticks>=12+index*7){
+    clearInterval(timer);
+    results[index]=reel.textContent;
+    reel.classList.remove("spinning");
+    stopped++;
+
+    if(stopped===3)finishSpin(results);
+   }
+  },90);
+ });
+}
+
+function finishSpin(results){
+ let points=0;
+
+ if(results[0]===results[1] && results[1]===results[2]){
+  points=100;
+  document.getElementById("message").textContent="🎉 TRIPLE MATCH! +100 POINTS";
+ }else if(
+  results[0]===results[1] ||
+  results[1]===results[2] ||
+  results[0]===results[2]
+ ){
+  points=25;
+  document.getElementById("message").textContent="✨ PAIR MATCH! +25 POINTS";
+ }else{
+  document.getElementById("message").textContent="No match. Try again!";
+ }
+
+ score+=points;
+ document.getElementById("score").textContent=score;
+
+ let high=Number(localStorage.getItem("tuyaw_slots_high")||0);
+ if(score>high){
+  high=score;
+  localStorage.setItem("tuyaw_slots_high",high);
+ }
+ document.getElementById("highScore").textContent=high;
+
+ spinning=false;
+ document.getElementById("spinBtn").disabled=false;
+}
+</script>
+</body>
+                                  </html>
+                                  
