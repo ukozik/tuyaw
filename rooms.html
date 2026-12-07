@@ -274,22 +274,34 @@ body{
   </div>
 
   <div class="chat-input">
+   
+   <input id="chatInput" maxlength="150"
+          placeholder="Type a message...">
    <div style="text-align:right;margin-bottom:8px;">
-  <a href="index.html"
-     style="display:inline-block;
-     background:#54266f;
+  <button type="button" onclick="toggleGames()"
+     style="background:transparent;
      color:white;
-     text-decoration:none;
      padding:7px 12px;
+     border:0;
      border-radius:8px;
      font-size:12px;
      font-weight:bold;">
     🎯 GAMES
-  </a>
+  </button>
    </div>
-   <input id="chatInput" maxlength="150"
-          placeholder="Type a message...">
    <button class="send-btn" onclick="sendMessage()">SEND</button>
+  </div>
+  <div id="gamesPanel" style="
+  display:none;
+  background:#1b1025;
+  border:1px solid #8b45b5;
+  border-radius:10px;
+  padding:12px;
+  margin-top:8px;
+  color:white;">
+  <button onclick="toggleGames()">✕ CLOSE</button>
+  <h3>🎮 TUYAW GAMES</h3>
+  <p>Game menu coming soon!</p>
   </div>
  </div>
 
