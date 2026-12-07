@@ -445,7 +445,6 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{
 
   if(panel.style.display === "none" || panel.style.display === ""){
     const seatButtons = seats.querySelectorAll(".seat");
-
     if(seatButtons.length === 0) return;
 
     const firstSeatTop = seatButtons[0].getBoundingClientRect().top;
@@ -461,17 +460,12 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{
 
     const containerTop = container.getBoundingClientRect().top;
 
-    const firstRow = seats.querySelector(".seat");
-const rowHeight = firstRow.getBoundingClientRect().height;
-const seatGap = 13;
-
-panel.style.top = (firstRow.getBoundingClientRect().top -
-  container.getBoundingClientRect().top + rowHeight + seatGap + 8) + "px";
+    panel.style.top = (firstRowBottom - containerTop + 8) + "px";
     panel.style.display = "block";
   }else{
     panel.style.display = "none";
   }
- }
+}
 </script>
 
 
