@@ -298,7 +298,7 @@ body{
 <div id="gamesPanel" style="
     display:none;
     position:absolute;
-    top:0px;
+    top:190px;
     left:0;
     right:0;
     bottom:0;
@@ -440,27 +440,8 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{
 });
  function toggleGames(){
   const panel = document.getElementById("gamesPanel");
-  const seats = document.getElementById("seats");
-  const container = document.querySelector(".container");
 
   if(panel.style.display === "none" || panel.style.display === ""){
-    const seatButtons = seats.querySelectorAll(".seat");
-    if(seatButtons.length === 0) return;
-
-    const firstSeatTop = seatButtons[0].getBoundingClientRect().top;
-    let firstRowBottom = 0;
-
-    seatButtons.forEach(seat => {
-      const rect = seat.getBoundingClientRect();
-
-      if(Math.abs(rect.top - firstSeatTop) < 3){
-        firstRowBottom = Math.max(firstRowBottom, rect.bottom);
-      }
-    });
-
-    const containerTop = container.getBoundingClientRect().top;
-
-    panel.style.top = (firstRowBottom - containerTop + 8) + "px";
     panel.style.display = "block";
   }else{
     panel.style.display = "none";
