@@ -171,7 +171,6 @@ body{
  background:#10091a;
  color:white;
 }
-
 .notice{
  margin-top:18px;
  text-align:center;
@@ -188,18 +187,19 @@ body{
 }
  
 .chat{
- flex:1;
- min-height:0;
- display:flex;
- flex-direction:column;
- margin-top:15px;
- overflow:hidden;
-
- background:transparent;
- border:none;
- border-radius:0;
- padding:0;
- box-shadow:none;
+  position:relative;
+  isolation:isolate;
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  margin-top:15px;
+  overflow:hidden;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
 }
 
 .messages{
@@ -267,71 +267,51 @@ body{
   <button onclick="leaveSeat()">LEAVE SEAT</button>
  </div>
 
- <div class="chat">
+<div class="chat">
   <h3>💬 ROOM CHAT</h3>
+
   <div class="messages" id="messages">
-   <div class="message">🎮 Welcome to tuyaw. Please respect each other and chat in a decent maners, and then you'll have a good time in a friendly atmosphere.</div>
+    <div class="message">
+      🎮 Welcome to tuyaw. Please respect each other and chat in a decent maners, and then you'll have a good time in a friendly atmosphere.
+    </div>
   </div>
 
   <div class="chat-input">
-   
-   <input id="chatInput" maxlength="150"
-          placeholder="Type a message...">
-   
-   <button class="send-btn" onclick="sendMessage()">SEND</button>
+    <input id="chatInput" maxlength="150"
+           placeholder="Type a message...">
+    <button class="send-btn" onclick="sendMessage()">SEND</button>
   </div>
-  <div style="text-align:right;margin-bottom:8px;">
-  <button type="button" onclick="toggleGames()"
-     style="background:transparent;
-     color:white;
-     padding:7px 12px;
-     border:0;
-     border-radius:8px;
-     font-size:20px;
-     font-weight:bold;">
-    🎯
-  </button>
+
+  <div style="text-align:right;margin-top:8px;">
+    <button type="button" onclick="toggleGames()"
+      style="background:transparent;color:white;border:0;font-size:20px;">
+      🎯
+    </button>
   </div>
-  
+
   <div id="gamesPanel" style="
-  display:none;
-  background:#1b1025;
-  border:1px solid #8b45b5;
-  border-radius:10px;
-  padding:12px;
-  margin-top:8px;
-  color:white;">
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:50;
+    background:#1b1025;
+    border:1px solid #8b45b5;
+    border-radius:10px;
+    padding:12px;
+    color:white;
+    overflow:hidden;">
 
-  <button onclick="toggleGames()">✕ CLOSE</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3>🎮 TUYAW GAMES</h3>
+      <button type="button" onclick="toggleGames()">✕ CLOSE</button>
+    </div>
 
-  <h3>🎮 TUYAW GAMES</h3>
-
-  
-<div id="gamesPanel" style="
-  display:none;
-  background:#1b1025;
-  border:1px solid #8b45b5;
-  border-radius:10px;
-  padding:12px;
-  margin-top:8px;
-  color:white;">
-
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <h3>🎮 TUYAW GAMES</h3>
-    <button type="button" onclick="toggleGames()">✕ CLOSE</button>
+    <iframe
+      src="slots.html"
+      title="TUYAW REEL MATCH"
+      style="width:100%;height:calc(100% - 55px);border:0;border-radius:10px;background:#090611;">
+    </iframe>
   </div>
-
-  <iframe
-    src="slots.html"
-    title="TUYAW REEL MATCH"
-    style="
-      width:100%;
-      height:520px;
-      border:0;
-      border-radius:10px;
-      background:#090611;">
-  </iframe>
-
 </div>
 
 
