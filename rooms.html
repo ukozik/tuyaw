@@ -461,7 +461,12 @@ document.getElementById("chatInput").addEventListener("keydown",e=>{
 
     const containerTop = container.getBoundingClientRect().top;
 
-    panel.style.top = "0px";
+    const firstRow = seats.querySelector(".seat");
+const rowHeight = firstRow.getBoundingClientRect().height;
+const seatGap = 13;
+
+panel.style.top = (firstRow.getBoundingClientRect().top -
+  container.getBoundingClientRect().top + rowHeight + seatGap + 8) + "px";
     panel.style.display = "block";
   }else{
     panel.style.display = "none";
