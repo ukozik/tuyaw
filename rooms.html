@@ -488,17 +488,19 @@ function leaveSeat(){
   renderSeats();
 }
 
+
 function renderSeats(){
   document.querySelectorAll(".seat").forEach((seat,index)=>{
     if(index === mySeat){
       seat.classList.add("occupied");
-      seat.innerHTML = "👤<small>YOU</small>";
+      seat.textContent = "👤";
     }else{
       seat.classList.remove("occupied");
       seat.textContent = "+";
     }
   });
 }
+
 
 function sendMessage(){
   const input = document.getElementById("chatInput");
