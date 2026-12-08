@@ -74,42 +74,54 @@ body{
  font-weight:bold;
 }
 
+
 .seat-title{
- color:#d4a0ff;
- margin:25px 0 12px;
+ color:#70429A;
+ margin:18px 0 8px;
 }
 
 .seats{
  display:grid;
  grid-template-columns:repeat(4,1fr);
- gap:13px;
+ gap:6px;
+}
+
+.seat-wrap{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:0;
 }
 
 .seat{
  aspect-ratio:1;
- max-width:95px;
- width:100%;
- justify-self:center;
+ width:48px;
+ max-width:100%;
  border-radius:50%;
- border:2px solid #68418a;
- background:#241438;
- color:#d4a0ff;
- font-size:27px;
+ border:2px solid #B98BD9;
+ background:#EADCF7;
+ color:#70429A;
+ font-size:24px;
  cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:0;
 }
 
 .seat.occupied{
- background:#7138a5;
- border-color:#d4a0ff;
+ background:#7138A5;
+ border-color:#B98BD9;
  color:white;
 }
 
-.seat small{
- display:block;
- font-size:9px;
- margin-top:4px;
+.seat-number{
+ color:#70429A;
+ font-size:10px;
+ font-weight:bold;
+ margin-top:2px;
 }
-
+ 
 .controls{
  display:flex;
  justify-content:center;
@@ -425,6 +437,7 @@ if(!allowedSeats.includes(seatCount)){
 document.getElementById("seatTitle").textContent =
   "🎤 VOICE ROOM — " + seatCount + " SEATS";
 
+
 // Create seats with automatic layout
 const seatsContainer = document.getElementById("seats");
 
@@ -435,14 +448,22 @@ seatsContainer.style.gridTemplateColumns =
   `repeat(${columns}, 1fr)`;
 
 for(let i = 0; i < seatCount; i++){
-  const seat = document.createElement("button");
+  const wrap = document.createElement("div");
+  wrap.className = "seat-wrap";
 
+  const seat = document.createElement("button");
   seat.className = "seat";
   seat.type = "button";
   seat.textContent = "+";
   seat.addEventListener("click", () => takeSeat(i));
 
-  seatsContainer.appendChild(seat);
+  const number = document.createElement("div");
+  number.className = "seat-number";
+  number.textContent = "SEAT " + (i + 1);
+
+  wrap.appendChild(seat);
+  wrap.appendChild(number);
+  seatsContainer.appendChild(wrap);
 }
 
 let mySeat = null;
