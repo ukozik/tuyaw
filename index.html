@@ -181,27 +181,27 @@ button,
 
 <!-- TAB CONTENT -->
 <section class="home-tab-panel active" data-panel="live">
-  <h2>🔴 LIVE ROOM</h2>
+  <h2>LIVE</h2>
   <p>Join the TUYAW community room and enjoy friendly group conversations.</p>
   <button onclick="location.href='rooms.html'">OPEN LIVE ROOM →</button>
 </section>
 
 
 <section class="home-tab-panel" data-panel="date">
-  <h2>🌙 DATE NIGHT ROOM</h2>
+  <h2>DATE</h2>
   <p>Enjoy fun group conversations, icebreaker questions and friendly activities.</p>
   <button onclick="showMessage('DATE NIGHT ROOM coming soon!')">ENTER DATE ROOM →</button>
 </section>
 
 
 <section class="home-tab-panel" data-panel="wedding">
-  <h2>💍 WEDDING ROOM</h2>
+  <h2>WEDDING</h2>
   <p>Enter the Wedding Room and enjoy celebrations, friendly conversations and special group activities.</p>
   <button onclick="showMessage('WEDDING ROOM coming soon!')">ENTER WEDDING ROOM →</button>
 </section>
 
 <section class="home-tab-panel" data-panel="announcement">
-  <h2>📢 ANNOUNCEMENTS</h2>
+  <h2>ANNOUNCEMENTS</h2>
   <p>Stay updated with the latest TUYAW community news and notices.</p>
   <button onclick="showMessage('ANNOUNCEMENTS coming soon!')">VIEW UPDATES →</button>
     </section>
@@ -280,8 +280,57 @@ button,
 
 <div id="toast" class="toast"></div>
 
-<script src="js/app.js">
-  
+<script src="js/app.js"></script>
+
+ <script>
+// HOME CATEGORY SWITCHING
+const homeTabs=document.querySelectorAll(".home-tab");
+const homePanels=document.querySelectorAll(".home-tab-panel");
+const homeTabArea=document.getElementById("homeTabs");
+
+function activateHomeTab(name){
+  homeTabs.forEach(tab=>{
+    tab.classList.toggle("active",tab.dataset.tab===name);
+  });
+
+  homePanels.forEach(panel=>{
+    panel.classList.toggle("active",panel.dataset.panel===name);
+  });
+}
+
+homeTabs.forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    activateHomeTab(tab.dataset.tab);
+  });
+});
+
+// SWIPE LEFT AND RIGHT
+let touchStartX=0;
+let touchStartY=0;
+
+homeTabArea.addEventListener("touchstart",event=>{
+  touchStartX=event.changedTouches[0].screenX;
+  touchStartY=event.changedTouches[0].screenY;
+},{passive:true});
+
+homeTabArea.addEventListener("touchend",event=>{
+  const endX=event.changedTouches[0].screenX;
+  const endY=event.changedTouches[0].screenY;
+
+  const diffX=endX-touchStartX;
+  const diffY=endY-touchStartY;
+
+  if(Math.abs(diffX)<50 || Math.abs(diffX)<Math.abs(diffY))return;
+
+  const names=["live","date","wedding","announcement"];
+  const current=[...homeTabs].findIndex(tab=>tab.classList.contains("active"));
+
+  const next=diffX<0?current+1:current-1;
+
+  if(next>=0 && next<names.length){
+    activateHomeTab(names[next]);
+  }
+},{passive:true});
 </script>
 </body>
 </html>
