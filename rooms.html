@@ -469,15 +469,34 @@ for(let i = 0; i < seatCount; i++){
 
 let mySeat = null;
 
+
 function takeSeat(index){
   if(mySeat !== null){
-    alert("Leave your current seat first.");
+    if(mySeat === index) return;
+
+    const currentSeat = mySeat + 1;
+    const newSeat = index + 1;
+
+    const change = confirm(
+      "CHANGE SEAT?\n\nYou are on SEAT " +
+      currentSeat +
+      ".\nMove to SEAT " +
+      newSeat +
+      "?"
+    );
+
+    if(change){
+      mySeat = index;
+      renderSeats();
+    }
+
     return;
   }
 
   mySeat = index;
   renderSeats();
 }
+
 
 function leaveSeat(){
   if(mySeat === null){
