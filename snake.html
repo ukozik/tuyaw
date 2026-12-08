@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUYAW SNAKE ROOM</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:14px;
+  background:linear-gradient(145deg,#041b35,#073b66,#087ca7);
+  color:white;font-family:Arial,sans-serif;
+}
+header{text-align:center;margin-bottom:14px}
+h1{color:#9be4ff;margin:8px 0}
+.sub{color:#c8eaff;font-size:13px}
+.arena{
+  background:#041323;border:2px solid #36b9e8;
+  border-radius:16px;padding:10px;
+  box-shadow:0 0 18px #1688b855;
+}
+canvas{
+  display:block;width:100%;height:auto;
+  background:#06101d;border-radius:9px;
+  touch-action:none;
+}
+.info{
+  display:flex;justify-content:space-between;
+  gap:8px;font-size:13px;margin:10px 2px;
+}
+.players{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-top:14px;
+}
+.seat{
+  background:#0b3154;border:1px solid #36b9e8;
+  border-radius:13px;padding:13px;text-align:center;
+}
+.seat .snake{font-size:25px}
+.seat h3{margin:5px;color:#9be4ff}
+.score{font-size:13px;color:#d5efff}
+.status{font-size:11px;color:#75e6ff;margin-top:5px}
+.controls{
+  display:flex;justify-content:center;gap:8px;
+  margin:14px 0;flex-wrap:wrap;
+}
+button{
+  border:1px solid #36b9e8;border-radius:10px;
+  padding:11px 17px;background:#075477;
+  color:white;font-weight:bold;
+}
+button:active{background:#1688b8}
+.note{text-align:center;color:#c8eaff;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐍 TUYAW SNAKE ROOM</h1>
+  <div class="sub">ONE ARENA · FOUR PLAYERS</div>
+</header>
+
+<div class="arena">
+  <div class="info">
+    <span id="gameStatus">ROOM WAITING</span>
+    <span id="timer">00:00</span>
+  </div>
+  <canvas id="board" width="600" height="600"></canvas>
+  <div class="controls">
+    <button onclick="startGame()">▶ START GAME</button>
+    <button onclick="resetGame()">↻ RESET</button>
+  </div>
+</div>
+
+<div class="players">
+  <div class="seat">
+    <div class="snake">🐍</div><h3>PLAYER 1</h3>
+    <div class="score" id="score0">Score: 0</div>
+    <div class="status">SEAT 1 · LOCAL PREVIEW</div>
+  </div>
+  <div class="seat">
+    <div class="snake">🐍</div><h3>PLAYER 2</h3>
+    <div class="score" id="score1">Score: 0</div>
+    <div class="status">SEAT 2 · LOCAL PREVIEW</div>
+  </div>
+  <div class="seat">
+    <div class="snake">🐍</div><h3>PLAYER 3</h3>
+    <div class="score" id="score2">Score: 0</div>
+    <div class="status">SEAT 3 · LOCAL PREVIEW</div>
+  </div>
+  <div class="seat">
+    <div class="snake">🐍</div><h3>PLAYER 4</h3>
+    <div class="score" id="score3">Score: 0</div>
+    <div class="status">SEAT 4 · LOCAL PREVIEW</div>
+  </div>
+</div>
+
+<p class="note">This is a local preview. Online room syncing will be connected next.</p>
+
+<script>
+const canvas=document.getElementById("board");
+const ctx=canvas.getContext("2d");
+const cell=20, cells=30;
+const colors=["#a855f7","#36b9e8","#22c55e","#facc15"];
+let snakes,food,running=false,loop=null,seconds=0,clock=null;
+
+function freshSnake(x,y,dir){
+  return {body:[{x,y},{x:x-dir.x,y:y-dir.y},{x:x-dir.x*2,y:y-dir.y*2}],
+    dir:{...dir},next:{...dir},score:0,alive:true};
+}
+function resetGame(){
+  clearInterval(loop);clearInterval(clock);
+  running=false;seconds=0;
+  snakes=[
+    freshSnake(5,5,{x:1,y:0}),
+    freshSnake(24,5,{x:-1,y:0}),
+    freshSnake(5,24,{x:1,y:0}),
+    freshSnake(24,24,{x:-1,y:0})
+  ];
+  food={x:15,y:15};
+  updateScores();draw();
+  document.getElementById("gameStatus").textContent="ROOM WAITING";
+  document.getElementById("timer").textContent="00:00";
+}
+function updateScores(){
+  snakes.forEach((s,i)=>{
+    document.getElementById("score"+i).textContent=
+      "Score: "+s.score+(s.alive?"":" · OUT");
+  });
+}
+function placeFood(){
+  let p;
+  do{
+    p={x:Math.floor(Math.random()*cells),y:Math.floor(Math.random()*cells)};
+  }while(snakes.some(s=>s.body.some(b=>b.x===p.x&&b.y===p.y)));
+  food=p;
+}
+function startGame(){
+  if(running)return;
+  if(snakes.every(s=>!s.alive))resetGame();
+  running=true;
+  document.getElementById("gameStatus").textContent="🐍 GAME RUNNING";
+  loop=setInterval(tick,130);
+  clock=setInterval(()=>{
+    seconds++;
+    document.getElementById("timer").textContent=
+      String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+      String(seconds%60).padStart(2,"0");
+  },1000);
+}
+function tick(){
+  snakes.forEach((s)=>{
+    if(!s.alive)return;
+    s.dir={...s.next};
+    const head={x:s.body[0].x+s.dir.x,y:s.body[0].y+s.dir.y};
+    const hitWall=head.x<0||head.y<0||head.x>=cells||head.y>=cells;
+    const hitSelf=s.body.some((b,i)=>i>0&&b.x===head.x&&b.y===head.y);
+    const hitOther=snakes.some(other=>other!==s&&other.alive&&
+      other.body.some(b=>b.x===head.x&&b.y===head.y));
+    if(hitWall||hitSelf||hitOther){s.alive=false;return;}
+    s.body.unshift(head);
+    if(head.x===food.x&&head.y===food.y){
+      s.score+=10;placeFood();
+    }else{s.body.pop();}
+  });
+  updateScores();draw();
+  if(snakes.every(s=>!s.alive)){
+    clearInterval(loop);clearInterval(clock);running=false;
+    document.getElementById("gameStatus").textContent="GAME OVER";
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,600,600);
+  ctx.strokeStyle="#12324b";ctx.lineWidth=1;
+  for(let i=0;i<=cells;i++){
+    ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,600);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(600,i*cell);ctx.stroke();
+  }
+  ctx.fillStyle="#ff4bd8";
+  ctx.shadowColor="#ff4bd8";ctx.shadowBlur=16;
+  ctx.beginPath();ctx.arc(food.x*cell+10,food.y*cell+10,7,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  snakes.forEach((s,i)=>{
+    s.body.forEach((b,j)=>{
+      ctx.fillStyle=colors[i];ctx.shadowColor=colors[i];
+      ctx.shadowBlur=j===0?14:5;
+      ctx.fillRect(b.x*cell+2,b.y*cell+2,16,16);
+    });
+  });
+  ctx.shadowBlur=0;
+}
+function turn(i,dx,dy){
+  const s=snakes[i];
+  if(!s||!s.alive)return;
+  if(s.dir.x===-dx&&s.dir.y===-dy)return;
+  s.next={x:dx,y:dy};
+}
+document.addEventListener("keydown",e=>{
+  const keys={
+    ArrowUp:[0,0,-1],ArrowDown:[0,0,1],
+    ArrowLeft:[0,-1,0],ArrowRight:[0,1,0],
+    w:[0,0,-1],s:[0,0,1],a:[0,-1,0],d:[0,1,0],
+    i:[1,0,-1],k:[1,0,1],j:[1,-1,0],l:[1,1,0],
+    t:[2,0,-1],g:[2,0,1],f:[2,-1,0],h:[2,1,0],
+    "8":[3,0,-1],"5":[3,0,1],"4":[3,-1,0],"6":[3,1,0]
+  };
+  const v=keys[e.key];
+  if(v){e.preventDefault();turn(v[0],v[1],v[2]);}
+});
+resetGame();
+</script>
+</body>
+</html>
