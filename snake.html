@@ -52,6 +52,39 @@ button{
 }
 button:active{background:#1688b8}
 .note{text-align:center;color:#c8eaff;font-size:12px}
+  
+.players{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  justify-items:center;
+  gap:16px;
+  margin-top:18px;
+}
+
+.seat{
+  width: min(100%, 155px);
+  aspect-ratio:1 / 1;
+  background:linear-gradient(145deg,#0b4770,#08213d);
+  border:2px solid #36b9e8;
+  border-radius:50%;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-shadow:0 0 14px #36b9e855;
+}
+
+.seat .snake{font-size:27px}
+.seat h3{
+  margin:5px 0;
+  color:#9be4ff;
+  font-size:13px;
+}
+.score{font-size:12px;color:#d5efff}
+.status{font-size:10px;color:#75e6ff;margin-top:5px}
+  
 </style>
 </head>
 <body>
@@ -149,27 +182,53 @@ function startGame(){
       String(seconds%60).padStart(2,"0");
   },1000);
 }
+
 function tick(){
   snakes.forEach((s)=>{
     if(!s.alive)return;
+
     s.dir={...s.next};
-    const head={x:s.body[0].x+s.dir.x,y:s.body[0].y+s.dir.y};
-    const hitWall=head.x<0||head.y<0||head.x>=cells||head.y>=cells;
-    const hitSelf=s.body.some((b,i)=>i>0&&b.x===head.x&&b.y===head.y);
-    const hitOther=snakes.some(other=>other!==s&&other.alive&&
-      other.body.some(b=>b.x===head.x&&b.y===head.y));
-    if(hitWall||hitSelf||hitOther){s.alive=false;return;}
+
+    const head={
+      x:(s.body[0].x+s.dir.x+cells)%cells,
+      y:(s.body[0].y+s.dir.y+cells)%cells
+    };
+
+    const hitSelf=s.body.some((b,i)=>
+      i>0&&b.x===head.x&&b.y===head.y
+    );
+
+    const hitOther=snakes.some(other=>
+      other!==s&&other.alive&&
+      other.body.some(b=>b.x===head.x&&b.y===head.y)
+    );
+
+    if(hitSelf||hitOther){
+      s.alive=false;
+      return;
+    }
+
     s.body.unshift(head);
+
     if(head.x===food.x&&head.y===food.y){
-      s.score+=10;placeFood();
-    }else{s.body.pop();}
+      s.score+=10;
+      placeFood();
+    }else{
+      s.body.pop();
+    }
   });
-  updateScores();draw();
+
+  updateScores();
+  draw();
+
   if(snakes.every(s=>!s.alive)){
-    clearInterval(loop);clearInterval(clock);running=false;
+    clearInterval(loop);
+    clearInterval(clock);
+    running=false;
     document.getElementById("gameStatus").textContent="GAME OVER";
   }
 }
+
 function draw(){
   ctx.clearRect(0,0,600,600);
   ctx.strokeStyle="#12324b";ctx.lineWidth=1;
@@ -209,6 +268,32 @@ document.addEventListener("keydown",e=>{
   if(v){e.preventDefault();turn(v[0],v[1],v[2]);}
 });
 resetGame();
+  
+// MOBILE SWIPE CONTROLS
+let touchStartX=0;
+let touchStartY=0;
+
+canvas.addEventListener("touchstart",e=>{
+  const touch=e.touches[0];
+  touchStartX=touch.clientX;
+  touchStartY=touch.clientY;
+},{passive:true});
+
+canvas.addEventListener("touchend",e=>{
+  const touch=e.changedTouches[0];
+  const dx=touch.clientX-touchStartX;
+  const dy=touch.clientY-touchStartY;
+
+  if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+
+  // Swipe controls Player 1
+  if(Math.abs(dx)>Math.abs(dy)){
+    turn(0,dx>0?1:-1,0);
+  }else{
+    turn(0,0,dy>0?1:-1);
+  }
+},{passive:true});
+  
 </script>
 </body>
 </html>
