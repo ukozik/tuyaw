@@ -85,6 +85,48 @@ button:active{background:#1688b8}
 .score{font-size:12px;color:#d5efff}
 .status{font-size:10px;color:#75e6ff;margin-top:5px}
   
+.arena{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%,#51218b 0%,transparent 35%),
+    radial-gradient(ellipse at 85% 85%,#075477 0%,transparent 40%),
+    linear-gradient(145deg,#08051b,#071a35,#12082b);
+  border:3px solid transparent;
+  border-radius:20px;
+  padding:12px;
+  box-shadow:
+    0 0 12px #8b35d6,
+    0 0 28px #36b9e866,
+    inset 0 0 25px #42147766;
+}
+
+.arena::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:17px;
+  padding:2px;
+  background:linear-gradient(
+    135deg,#b44cff,#36b9e8,#ffffff,#8b35d6,#36b9e8
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.arena canvas{
+  border:1px solid #7c4dff;
+  box-shadow:
+    0 0 12px #8b35d6,
+    inset 0 0 15px #36b9e833;
+         }
+  
 </style>
 </head>
 <body>
@@ -94,6 +136,16 @@ button:active{background:#1688b8}
   <div class="sub">ONE ARENA · FOUR PLAYERS</div>
 </header>
 
+<div class="mode-menu" id="modeMenu">
+  <h2>🚀 SELECT PLAYER MODE</h2>
+  <div class="mode-buttons">
+    <button onclick="selectPlayers(1)">1 PLAYER</button>
+    <button onclick="selectPlayers(2)">2 PLAYERS</button>
+    <button onclick="selectPlayers(3)">3 PLAYERS</button>
+    <button onclick="selectPlayers(4)">4 PLAYERS</button>
+  </div>
+</div>
+  
 <div class="arena">
   <div class="info">
     <span id="gameStatus">ROOM WAITING</span>
