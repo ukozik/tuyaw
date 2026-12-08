@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080410">
+<title>TUYAW - My Day</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:16px 16px 85px;
+ background:#080410;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{max-width:520px;margin:auto}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:20px;
+}
+
+.logo{color:#d4a0ff;font-size:21px;font-weight:bold}
+
+.back{
+ color:white;text-decoration:none;
+ background:#251438;padding:10px 13px;
+ border-radius:9px;font-size:13px;
+}
+
+.card{
+ background:linear-gradient(145deg,#24123b,#120a20);
+ border:1px solid #743bb0;
+ border-radius:16px;
+ padding:18px;
+ margin-bottom:17px;
+}
+
+h2{color:#e5caff;margin-top:0}
+
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;margin-bottom:16px;
+}
+
+.tab{
+ border:1px solid #71469a;
+ background:#160d23;
+ color:#d4a0ff;
+ padding:12px 5px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.tab.active{background:#8138c6;color:white}
+
+.field-title{
+ display:block;
+ color:#d4a0ff;
+ font-size:12px;
+ font-weight:bold;
+ margin:13px 0 7px;
+}
+
+input,textarea{
+ width:100%;
+ padding:12px;
+ border-radius:9px;
+ border:1px solid #71469a;
+ background:#10091a;
+ color:white;
+ font-size:14px;
+}
+
+textarea{min-height:100px;resize:vertical}
+
+input[type=file]{font-size:12px}
+
+.primary{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ margin-top:15px;
+ background:linear-gradient(135deg,#6723a5,#a33cff);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.preview{
+ display:none;
+ width:100%;
+ max-height:300px;
+ object-fit:contain;
+ background:#080410;
+ border-radius:10px;
+ margin-top:12px;
+}
+
+.warning{
+ color:#e5caff;
+ background:#29183c;
+ border:1px solid #71469a;
+ padding:12px;
+ border-radius:10px;
+ font-size:11px;
+ line-height:1.6;
+ margin-top:12px;
+}
+
+.post{
+ background:#170e23;
+ border:1px solid #563477;
+ border-radius:14px;
+ padding:15px;
+ margin-bottom:15px;
+ overflow:hidden;
+}
+
+.post-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+
+.post-name{color:#d4a0ff;font-weight:bold}
+.post-date{color:#a98cc4;font-size:10px}
+
+.post-media{
+ display:block;
+ width:100%;
+ max-height:360px;
+ object-fit:contain;
+ margin-top:12px;
+ border-radius:9px;
+ background:#080410;
+}
+
+.post-caption{
+ font-size:14px;
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.post-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ margin-top:12px;
+}
+
+.small-btn{
+ border:1px solid #71469a;
+ background:#251438;
+ color:white;
+ padding:8px 12px;
+ border-radius:8px;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.empty{
+ text-align:center;
+ color:#a98cc4;
+ padding:25px 10px;
+ font-size:13px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ display:flex;
+ justify-content:space-around;
+ background:#10091a;
+ border-top:1px solid #563477;
+ padding:10px 4px;
+ z-index:10;
+}
+
+.bottom-nav a{
+ color:#a98cc4;
+ text-decoration:none;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ font-size:19px;
+}
+
+.bottom-nav span{font-size:10px}
+.bottom-nav .active{color:#d4a0ff}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">✨ TUYAW MY DAY</div>
+ <a href="index.html" class="back">← HOME</a>
+</header>
+
+<div class="card">
+ <h2>CREATE A POST</h2>
+ <p style="color:#b99bd2;font-size:12px">
+ Share a moment with your community.
+ </p>
+
+ <div class="tabs">
+  <button class="tab active" data-type="image">📸 PHOTO</button>
+  <button class="tab" data-type="video">🎬 VIDEO</button>
+  <button class="tab" data-type="note">📝 NOTE</button>
+ </div>
+
+ <label class="field-title" for="postFile">SELECT MEDIA</label>
+ <input id="postFile" type="file" accept="image/*">
+
+ <img id="previewImage" class="preview" alt="Image preview">
+ <video id="previewVideo" class="preview" controls></video>
+
+ <label class="field-title" for="postText">CAPTION / NOTE</label>
+ <textarea id="postText" maxlength="1000"
+ placeholder="What's on your mind?"></textarea>
+
+ <div class="warning">
+  🛡️ SAFETY REMINDER<br>
+  Never share passwords, OTPs, phone numbers,
+  home addresses, school details, or private information.
+  Do not post suspicious links.
+ </div>
+
+ <button class="primary" id="publishBtn">
+  POST TO MY DAY
+ </button>
+</div>
+
+<div class="card">
+ <h2>🌟 MY DAY FEED</h2>
+ <div id="feed">
+  <div class="empty">No posts yet. Share your first moment!</div>
+ </div>
+</div>
+
+</div>
+
+<nav class="bottom-nav">
+ <a href="index.html">🏠<span>Home</span></a>
+ <a href="index.html#games">🎮<span>Games</span></a>
+ <a href="my-day.html" class="active">✨<span>My Day</span></a>
+ <a href="#" onclick="alert('Ranks coming soon!')">🏆<span>Ranks</span></a>
+ <a href="profile.html">👤<span>Profile</span></a>
+</nav>
+
+<script>
+const DB_NAME="TUYAW_MY_DAY";
+const STORE_NAME="posts";
+
+let db;
+let currentType="image";
+let selectedFile=null;
+let previewURL=null;
+
+const fileInput=document.getElementById("postFile");
+const textInput=document.getElementById("postText");
+const imagePreview=document.getElementById("previewImage");
+const videoPreview=document.getElementById("previewVideo");
+const feed=document.getElementById("feed");
+const publishBtn=document.getElementById("publishBtn");
+
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+
+  request.onupgradeneeded=()=>{
+   const database=request.result;
+   if(!database.objectStoreNames.contains(STORE_NAME)){
+    database.createObjectStore(STORE_NAME,{
+     keyPath:"id",
+     autoIncrement:true
+    });
+   }
+  };
+
+  request.onsuccess=()=>{
+   db=request.result;
+   resolve();
+  };
+
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function useTransaction(mode,action){
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(STORE_NAME,mode);
+  const store=transaction.objectStore(STORE_NAME);
+  const request=action(store);
+
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+function clearPreview(){
+ if(previewURL){
+  URL.revokeObjectURL(previewURL);
+  previewURL=null;
+ }
+
+ imagePreview.style.display="none";
+ videoPreview.style.display="none";
+ imagePreview.src="";
+ videoPreview.src="";
+}
+
+function setType(type){
+ currentType=type;
+ selectedFile=null;
+ fileInput.value="";
+ clearPreview();
+
+ document.querySelectorAll(".tab").forEach(button=>{
+  button.classList.toggle("active",button.dataset.type===type);
+ });
+
+ fileInput.disabled=type==="note";
+ fileInput.accept=
+  type==="image"?"image/*":
+  type==="video"?"video/*":"";
+
+ textInput.placeholder=
+  type==="note"?"Write your note here...":"Add a caption...";
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+ button.addEventListener("click",()=>{
+  setType(button.dataset.type);
+ });
+});
+
+fileInput.addEventListener("change",()=>{
+ clearPreview();
+ selectedFile=fileInput.files[0] || null;
+
+ if(!selectedFile)return;
+
+ const validType=
+  currentType==="image"?
+  selectedFile.type.startsWith("image/"):
+  selectedFile.type.startsWith("video/");
+
+ if(!validType){
+  alert("Please select the correct media type.");
+  selectedFile=null;
+  fileInput.value="";
+  return;
+ }
+
+ const maxSize=currentType==="image"?5:20;
+
+ if(selectedFile.size>maxSize*1024*1024){
+  alert("File is too large. Maximum size is "+maxSize+" MB.");
+  selectedFile=null;
+  fileInput.value="";
+  return;
+ }
+
+ previewURL=URL.createObjectURL(selectedFile);
+
+ if(currentType==="image"){
+  imagePreview.src=previewURL;
+  imagePreview.style.display="block";
+ }else{
+  videoPreview.src=previewURL;
+  videoPreview.style.display="block";
+ }
+});
+
+publishBtn.addEventListener("click",async()=>{
+ const caption=textInput.value.trim();
+
+ if(currentType==="note" && !caption){
+  alert("Please write your note first.");
+  return;
+ }
+
+ if(currentType!=="note" && !selectedFile){
+  alert("Please select an image or video.");
+  return;
+ }
+
+ const playerName=(()=>{
+  try{
+   return JSON.parse(localStorage.getItem("tuyaw_name")||'"PLAYER"');
+  }catch(e){return "PLAYER";}
+ })();
+
+ const post={
+  type:currentType,
+  caption,
+  media:currentType==="note"?null:selectedFile,
+  author:playerName,
+  date:new Date().toISOString(),
+  reports:0
+ };
+
+ publishBtn.disabled=true;
+ publishBtn.textContent="SAVING...";
+
+ try{
+  await useTransaction("readwrite",store=>store.add(post));
+
+  textInput.value="";
+  selectedFile=null;
+  fileInput.value="";
+  clearPreview();
+
+  alert("Your post has been saved!");
+  await loadFeed();
+
+ }catch(error){
+  alert("Unable to save. Browser storage may be full.");
+ }finally{
+  publishBtn.disabled=false;
+  publishBtn.textContent="POST TO MY DAY";
+ }
+});
+
+async function loadFeed(){
+ const posts=await useTransaction("readonly",store=>store.getAll());
+
+ posts.sort((a,b)=>new Date(b.date)-new Date(a.date));
+ feed.innerHTML="";
+
+ if(!posts.length){
+  feed.innerHTML='<div class="empty">No posts yet. Share your first moment!</div>';
+  return;
+ }
+
+ posts.forEach(post=>{
+  const article=document.createElement("article");
+  article.className="post";
+
+  const head=document.createElement("div");
+  head.className="post-head";
+
+  const author=document.createElement("span");
+  author.className="post-name";
+  author.textContent="👤 "+post.author;
+
+  const date=document.createElement("span");
+  date.className="post-date";
+  date.textContent=new Date(post.date).toLocaleString();
+
+  head.append(author,date);
+  article.appendChild(head);
+
+  if(post.type==="image" && post.media){
+   const img=document.createElement("img");
+   img.className="post-media";
+   img.alt="Shared photo";
+   img.src=URL.createObjectURL(post.media);
+   article.appendChild(img);
+  }
+
+  if(post.type==="video" && post.media){
+   const video=document.createElement("video");
+   video.className="post-media";
+   video.controls=true;
+   video.preload="metadata";
+   video.src=URL.createObjectURL(post.media);
+   article.appendChild(video);
+  }
+
+  if(post.caption){
+   const caption=document.createElement("p");
+   caption.className="post-caption";
+   caption.textContent=post.caption;
+   article.appendChild(caption);
+  }
+
+  const actions=document.createElement("div");
+  actions.className="post-actions";
+
+  const report=document.createElement("button");
+  report.className="small-btn";
+  report.textContent="🚩 REPORT";
+
+  report.onclick=async()=>{
+   if(!confirm("Report this post on this device?"))return;
+
+   const reports=post.reports||0;
+   post.reports=reports+1;
+
+   await useTransaction("readwrite",store=>store.put(post));
+   report.disabled=true;
+   report.textContent="REPORTED";
+  };
+
+  const remove=document.createElement("button");
+  remove.className="small-btn";
+  remove.textContent="🗑️ DELETE";
+
+  remove.onclick=async()=>{
+   if(!confirm("Delete this post?"))return;
+
+   await useTransaction("readwrite",store=>store.delete(post.id));
+   loadFeed();
+  };
+
+  actions.append(report,remove);
+  article.appendChild(actions);
+  feed.appendChild(article);
+ });
+}
+
+async function start(){
+ try{
+  await openDatabase();
+  await loadFeed();
+ }catch(error){
+  feed.textContent="Unable to open browser storage.";
+ }
+}
+
+start();
+</script>
+
+</body>
+</html>
