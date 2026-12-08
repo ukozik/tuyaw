@@ -686,6 +686,32 @@ function backToGames(){
   document.getElementById("gameViewer").style.display="none";
   document.getElementById("gameMenu").style.display="grid";
  }
+ 
+const savedRoomBackground =
+  localStorage.getItem("tuyaw_custom_background");
+
+const savedBackgroundType =
+  localStorage.getItem("tuyaw_room_background") || "purple";
+
+const roomBackgrounds = {
+  purple: "linear-gradient(135deg,#160725,#8138c6)",
+  blue: "linear-gradient(135deg,#071a35,#247bd1)",
+  pink: "linear-gradient(135deg,#40102f,#d65caa)",
+  dark: "linear-gradient(135deg,#050505,#45404d)"
+};
+
+if(savedRoomBackground){
+  document.body.style.backgroundImage =
+    `url("${savedRoomBackground}")`;
+  document.body.style.backgroundSize = "cover";
+  document.body.style.backgroundPosition = "center";
+  document.body.style.backgroundAttachment = "fixed";
+}else{
+  document.body.style.backgroundImage =
+    roomBackgrounds[savedBackgroundType] ||
+    roomBackgrounds.purple;
+}
+ 
 </script>
 
 
