@@ -547,19 +547,48 @@ async function loadFeed(){
   const article=document.createElement("article");
   article.className="post";
 
-  const head=document.createElement("div");
-  head.className="post-head";
+  
+const head=document.createElement("div");
+head.className="post-head";
 
-  const author=document.createElement("span");
-  author.className="post-name";
-  author.textContent="👤 "+post.author;
+const user=document.createElement("div");
+user.className="post-user";
 
-  const date=document.createElement("span");
-  date.className="post-date";
-  date.textContent=new Date(post.date).toLocaleString();
+const avatar=document.createElement("div");
+avatar.className="post-avatar";
 
-  head.append(author,date);
-  article.appendChild(head);
+let playerAvatar="👤";
+
+try{
+  playerAvatar=JSON.parse(
+    localStorage.getItem("tuyaw_avatar") || '"👤"'
+  );
+}catch(e){}
+
+avatar.textContent=post.author===(
+  JSON.parse(localStorage.getItem("tuyaw_name") || '"PLAYER"')
+) ? playerAvatar : "👤";
+
+const userInfo=document.createElement("div");
+userInfo.className="post-user-info";
+
+const author=document.createElement("div");
+author.className="post-name";
+author.textContent=post.author;
+
+const date=document.createElement("div");
+date.className="post-date";
+date.textContent=new Date(post.date).toLocaleString();
+
+userInfo.append(author,date);
+user.append(avatar,userInfo);
+
+const type=document.createElement("span");
+type.className="post-type";
+type.textContent=post.type.toUpperCase();
+
+head.append(user,type);
+article.appendChild(head);
 
   if(post.type==="image" && post.media){
    const img=document.createElement("img");
