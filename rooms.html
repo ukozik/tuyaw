@@ -310,36 +310,42 @@ body{
  </div>
 
 <div class="chat">
-<h3 style="display:none;">💬 ROOM CHAT</h3>
+  <h3 style="display:none;">💬 ROOM CHAT</h3>
 
   <div class="messages" id="messages">
     <div class="message">
       Welcome to tuyaw. Please respect each other
-     and chat in a decent maners, and then you'll
-     have a good time in a friendly atmosphere.
+      and chat in a decent maners, and then you'll
+      have a good time in a friendly atmosphere.
     </div>
   </div>
 
-  <div class="chat-input">
+  <div class="bottom-toolbar">
     <input id="chatInput" maxlength="150"
            placeholder="Type a message...">
-    <button class="send-btn" onclick="sendMessage()">SEND</button>
-  </div>
 
-  <div style="text-align:right;margin-top:8px;">
-    <button type="button" onclick="toggleGames()"
-      style="background:transparent;color:white;border:0;font-size:20px;">
+    <button class="send-btn" onclick="sendMessage()">
+      SEND
+    </button>
+
+    <button class="toolbar-btn" onclick="leaveSeat()"
+     style="background:transparent;color:white;border:0;font-size:20px;">
+      🔻
+    </button>
+
+    <button class="toolbar-btn" onclick="toggleGames()"
+     style="background:transparent;color:white;border:0;font-size:20px;">
       🕹️
     </button>
   </div>
 
- <div class="notice">
-  TUYAW ROOM DEMO<br>
-  Seats and chat currently work on this browser only.
-  Live online players and actual voice communication are not connected yet.
- </div>
-
+  <div class="notice">
+    TUYAW ROOM DEMO<br>
+    Seats and chat currently work on this browser only.
+    Live online players and actual voice communication are not connected yet.
+  </div>
 </div>
+ 
  
 
 <div id="gamesPanel" style="
