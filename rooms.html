@@ -468,8 +468,13 @@ document.getElementById("seatTitle").textContent =
   "🎤 VOICE ROOM — " + seatCount + " SEATS";
 
 
-// Create seats with automatic layout
+// Seat data for local demo
+let seatPlayers = Array(seatCount).fill(null);
+let mySeat = null;
+
+// Create seats
 const seatsContainer = document.getElementById("seats");
+seatsContainer.innerHTML = "";
 
 let columns = seatCount === 8 ? 4 :
               seatCount === 10 ? 5 : 6;
@@ -489,43 +494,44 @@ for(let i = 0; i < seatCount; i++){
 
   const number = document.createElement("div");
   number.className = "seat-number";
-  number.textContent = "SEAT " + (i + 1);
 
   wrap.appendChild(seat);
   wrap.appendChild(number);
   seatsContainer.appendChild(wrap);
 }
 
-let mySeat = null;
-
+function getPlayerName(){
+  try{
+    return JSON.parse(
+      localStorage.getItem("tuyaw_name") || '"PLAYER"'
+    );
+  }catch(e){
+    return "PLAYER";
+  }
+}
 
 function takeSeat(index){
-  if(mySeat !== null){
-    if(mySeat === index) return;
-
-    const currentSeat = mySeat + 1;
-    const newSeat = index + 1;
-
-    const change = confirm(
-      "CHANGE SEAT?\n\nYou are on SEAT " +
-      currentSeat +
-      ".\nMove to SEAT " +
-      newSeat +
-      "?"
-    );
-
-    if(change){
-      mySeat = index;
-      renderSeats();
-    }
-
+  if(seatPlayers[index] !== null){
+    alert("This seat is occupied!");
     return;
   }
 
+  if(mySeat !== null){
+    const change = confirm(
+      "Change from SEAT " + (mySeat + 1) +
+      " to SEAT " + (index + 1) + "?"
+    );
+
+    if(!change) return;
+
+    seatPlayers[mySeat] = null;
+  }
+
   mySeat = index;
+  seatPlayers[index] = getPlayerName();
+
   renderSeats();
 }
-
 
 function leaveSeat(){
   if(mySeat === null){
@@ -533,26 +539,21 @@ function leaveSeat(){
     return;
   }
 
+  seatPlayers[mySeat] = null;
   mySeat = null;
+
   renderSeats();
 }
 
 function renderSeats(){
-  let playerName = "PLAYER";
-
-  try{
-    playerName = JSON.parse(
-      localStorage.getItem("tuyaw_name") || '"PLAYER"'
-    );
-  }catch(e){}
-
   document.querySelectorAll(".seat").forEach((seat,index)=>{
-    const label = seat.parentElement.querySelector(".seat-number");
+    const label =
+      seat.parentElement.querySelector(".seat-number");
 
-    if(index === mySeat){
+    if(seatPlayers[index] !== null){
       seat.classList.add("occupied");
       seat.textContent = "👤";
-      label.textContent = playerName;
+      label.textContent = seatPlayers[index];
     }else{
       seat.classList.remove("occupied");
       seat.textContent = "+";
@@ -560,6 +561,9 @@ function renderSeats(){
     }
   });
 }
+
+renderSeats();
+
 
 function sendMessage(){
   const input = document.getElementById("chatInput");
