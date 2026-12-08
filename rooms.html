@@ -469,7 +469,15 @@ document.getElementById("seatTitle").textContent =
 
 
 // Seat data for local demo
-let seatPlayers = Array(seatCount).fill(null);
+let seatPlayers = JSON.parse(
+  localStorage.getItem("tuyaw_seat_players") ||
+  "[]"
+);
+
+seatPlayers = Array.from(
+  {length: seatCount},
+  (_, i) => seatPlayers[i] || null
+);
 let mySeat = null;
 
 // Create seats
@@ -563,6 +571,11 @@ function renderSeats(){
 }
 
 renderSeats();
+
+ localStorage.setItem(
+  "tuyaw_seat_players",
+  JSON.stringify(seatPlayers)
+);
 
 
 function sendMessage(){
