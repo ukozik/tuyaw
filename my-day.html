@@ -295,6 +295,17 @@ input[type=file]{font-size:12px}
   margin-top:14px;
  }
  
+.like-btn{
+  color:#e8caff !important;
+  border:1px solid #a855f7 !important;
+  background:#351d50 !important;
+  font-weight:bold;
+}
+
+.like-btn:active{
+  transform:scale(.96);
+ }
+ 
 </style>
 </head>
 
@@ -532,6 +543,7 @@ publishBtn.addEventListener("click",async()=>{
  }
 });
 
+
 async function loadFeed(){
  const posts=await useTransaction("readonly",store=>store.getAll());
 
@@ -543,53 +555,57 @@ async function loadFeed(){
   return;
  }
 
+ let playerName="PLAYER";
+ let playerAvatar="👤";
+
+ try{
+  playerName=JSON.parse(localStorage.getItem("tuyaw_name") || '"PLAYER"');
+  playerAvatar=JSON.parse(localStorage.getItem("tuyaw_avatar") || '"👤"');
+ }catch(e){}
+
+ let playerId=localStorage.getItem("tuyaw_player_id");
+ if(!playerId){
+  playerId="player-"+Math.random().toString(36).slice(2,12);
+  localStorage.setItem("tuyaw_player_id",playerId);
+ }
+
  posts.forEach(post=>{
   const article=document.createElement("article");
   article.className="post";
 
-  
-const head=document.createElement("div");
-head.className="post-head";
+  // POST HEADER
+  const head=document.createElement("div");
+  head.className="post-head";
 
-const user=document.createElement("div");
-user.className="post-user";
+  const user=document.createElement("div");
+  user.className="post-user";
 
-const avatar=document.createElement("div");
-avatar.className="post-avatar";
+  const avatar=document.createElement("div");
+  avatar.className="post-avatar";
+  avatar.textContent=post.author===playerName ? playerAvatar : "👤";
 
-let playerAvatar="👤";
+  const userInfo=document.createElement("div");
+  userInfo.className="post-user-info";
 
-try{
-  playerAvatar=JSON.parse(
-    localStorage.getItem("tuyaw_avatar") || '"👤"'
-  );
-}catch(e){}
+  const author=document.createElement("div");
+  author.className="post-name";
+  author.textContent=post.author;
 
-avatar.textContent=post.author===(
-  JSON.parse(localStorage.getItem("tuyaw_name") || '"PLAYER"')
-) ? playerAvatar : "👤";
+  const date=document.createElement("div");
+  date.className="post-date";
+  date.textContent=new Date(post.date).toLocaleString();
 
-const userInfo=document.createElement("div");
-userInfo.className="post-user-info";
+  userInfo.append(author,date);
+  user.append(avatar,userInfo);
 
-const author=document.createElement("div");
-author.className="post-name";
-author.textContent=post.author;
+  const type=document.createElement("span");
+  type.className="post-type";
+  type.textContent=post.type.toUpperCase();
 
-const date=document.createElement("div");
-date.className="post-date";
-date.textContent=new Date(post.date).toLocaleString();
+  head.append(user,type);
+  article.appendChild(head);
 
-userInfo.append(author,date);
-user.append(avatar,userInfo);
-
-const type=document.createElement("span");
-type.className="post-type";
-type.textContent=post.type.toUpperCase();
-
-head.append(user,type);
-article.appendChild(head);
-
+  // PHOTO
   if(post.type==="image" && post.media){
    const img=document.createElement("img");
    img.className="post-media";
@@ -598,6 +614,7 @@ article.appendChild(head);
    article.appendChild(img);
   }
 
+  // VIDEO
   if(post.type==="video" && post.media){
    const video=document.createElement("video");
    video.className="post-media";
@@ -607,6 +624,7 @@ article.appendChild(head);
    article.appendChild(video);
   }
 
+  // CAPTION
   if(post.caption){
    const caption=document.createElement("p");
    caption.className="post-caption";
@@ -617,6 +635,35 @@ article.appendChild(head);
   const actions=document.createElement("div");
   actions.className="post-actions";
 
+  // LIKE BUTTON
+  if(!Array.isArray(post.likes)){
+   post.likes=[];
+  }
+
+  const likeBtn=document.createElement("button");
+  likeBtn.className="small-btn like-btn";
+
+  function updateLikeButton(){
+   const liked=post.likes.includes(playerId);
+   likeBtn.textContent=(liked ? "💜 LIKED " : "🤍 LIKE ") + post.likes.length;
+  }
+
+  likeBtn.onclick=async()=>{
+   const liked=post.likes.includes(playerId);
+
+   if(liked){
+    post.likes=post.likes.filter(id=>id!==playerId);
+   }else{
+    post.likes.push(playerId);
+   }
+
+   await useTransaction("readwrite",store=>store.put(post));
+   updateLikeButton();
+  };
+
+  updateLikeButton();
+
+  // REPORT BUTTON
   const report=document.createElement("button");
   report.className="small-btn";
   report.textContent="🚩 REPORT";
@@ -624,14 +671,14 @@ article.appendChild(head);
   report.onclick=async()=>{
    if(!confirm("Report this post on this device?"))return;
 
-   const reports=post.reports||0;
-   post.reports=reports+1;
-
+   post.reports=(post.reports||0)+1;
    await useTransaction("readwrite",store=>store.put(post));
+
    report.disabled=true;
    report.textContent="REPORTED";
   };
 
+  // DELETE BUTTON
   const remove=document.createElement("button");
   remove.className="small-btn";
   remove.textContent="🗑️ DELETE";
@@ -643,7 +690,7 @@ article.appendChild(head);
    loadFeed();
   };
 
-  actions.append(report,remove);
+  actions.append(likeBtn,report,remove);
   article.appendChild(actions);
   feed.appendChild(article);
  });
