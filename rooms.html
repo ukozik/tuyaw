@@ -489,17 +489,28 @@ function leaveSeat(){
 }
 
 function renderSeats(){
+  let playerName = "PLAYER";
+
+  try{
+    playerName = JSON.parse(
+      localStorage.getItem("tuyaw_name") || '"PLAYER"'
+    );
+  }catch(e){}
+
   document.querySelectorAll(".seat").forEach((seat,index)=>{
+    const label = seat.parentElement.querySelector(".seat-number");
+
     if(index === mySeat){
       seat.classList.add("occupied");
       seat.textContent = "👤";
+      label.textContent = playerName;
     }else{
       seat.classList.remove("occupied");
       seat.textContent = "+";
+      label.textContent = "SEAT " + (index + 1);
     }
   });
 }
-
 
 function sendMessage(){
   const input = document.getElementById("chatInput");
