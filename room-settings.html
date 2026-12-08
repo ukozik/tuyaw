@@ -19,10 +19,7 @@ body{
  font-family:Arial,sans-serif;
 }
 
-.container{
- max-width:480px;
- margin:auto;
-}
+.container{max-width:480px;margin:auto}
 
 .header{
  display:flex;
@@ -31,17 +28,11 @@ body{
  margin-bottom:25px;
 }
 
-.logo{
- color:#d4a0ff;
- font-size:21px;
- font-weight:bold;
-}
+.logo{color:#d4a0ff;font-size:21px;font-weight:bold}
 
 .back{
- color:white;
- text-decoration:none;
- background:#251438;
- padding:10px 14px;
+ color:white;text-decoration:none;
+ background:#251438;padding:10px 14px;
  border-radius:9px;
 }
 
@@ -54,89 +45,144 @@ body{
 }
 
 .settings-card h2{
- color:#e5caff;
- text-align:center;
- margin-top:5px;
+ color:#e5caff;text-align:center;margin-top:5px;
 }
 
 .description{
- text-align:center;
- color:#b99bd2;
- font-size:12px;
- margin-bottom:25px;
+ text-align:center;color:#b99bd2;
+ font-size:12px;margin-bottom:25px;
 }
 
 .field-title{
- display:block;
- color:#d4a0ff;
- font-size:13px;
- font-weight:bold;
+ display:block;color:#d4a0ff;
+ font-size:13px;font-weight:bold;
  margin-bottom:9px;
 }
 
 input{
- width:100%;
- padding:13px;
- border-radius:9px;
- border:1px solid #71469a;
- background:#10091a;
- color:white;
- font-size:15px;
- outline:none;
+ width:100%;padding:13px;
+ border-radius:9px;border:1px solid #71469a;
+ background:#10091a;color:white;
+ font-size:15px;outline:none;
 }
 
 .room-id{
- margin-top:20px;
- padding:14px;
- border-radius:10px;
- background:#10091a;
- color:#c9a8ff;
- font-size:12px;
+ margin-top:20px;padding:14px;
+ border-radius:10px;background:#10091a;
+ color:#c9a8ff;font-size:12px;
 }
 
 .room-id strong{
- display:block;
- margin-top:7px;
- font-size:16px;
+ display:block;margin-top:7px;font-size:16px;
 }
 
-.host{
- margin-top:13px;
- color:#b99bd2;
- font-size:12px;
-}
+.host{margin-top:13px;color:#b99bd2;font-size:12px}
 
 .save{
- width:100%;
- margin-top:20px;
- padding:14px;
- border:0;
- border-radius:10px;
+ width:100%;margin-top:20px;padding:14px;
+ border:0;border-radius:10px;
  background:linear-gradient(135deg,#6723a5,#a33cff);
- color:white;
- font-weight:bold;
- font-size:14px;
+ color:white;font-weight:bold;font-size:14px;
  cursor:pointer;
 }
 
 .back-room{
- display:block;
- text-align:center;
- margin-top:15px;
- padding:14px;
- background:#251438;
- border-radius:10px;
- color:white;
- text-decoration:none;
- font-weight:bold;
+ display:block;text-align:center;margin-top:15px;
+ padding:14px;background:#251438;
+ border-radius:10px;color:white;
+ text-decoration:none;font-weight:bold;
 }
 
 .notice{
- color:#a98cc4;
- text-align:center;
+ color:#a98cc4;text-align:center;
+ font-size:11px;line-height:1.6;margin-top:20px;
+}
+
+select{
+ width:100%;padding:13px;
+ border-radius:9px;background:#10091a;
+ color:white;border:1px solid #71469a;
+ font-size:15px;
+}
+
+.background-section{
+ margin-top:25px;
+ padding-top:20px;
+ border-top:1px solid #593477;
+}
+
+.background-options{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin-top:12px;
+}
+
+.bg-option{
+ height:85px;
+ border:2px solid #71469a;
+ border-radius:10px;
+ cursor:pointer;
+ position:relative;
+}
+
+.bg-option.selected{
+ border:3px solid #ffffff;
+ box-shadow:0 0 12px #b44cff;
+}
+
+.bg-option span{
+ position:absolute;
+ bottom:7px;
+ left:8px;
+ color:white;
  font-size:11px;
- line-height:1.6;
- margin-top:20px;
+ font-weight:bold;
+ text-shadow:0 1px 4px black;
+}
+
+.bg-purple{background:linear-gradient(135deg,#160725,#8138c6)}
+.bg-blue{background:linear-gradient(135deg,#071a35,#247bd1)}
+.bg-pink{background:linear-gradient(135deg,#40102f,#d65caa)}
+.bg-dark{background:linear-gradient(135deg,#050505,#45404d)}
+
+.upload-btn{
+ display:block;
+ text-align:center;
+ margin-top:15px;
+ padding:13px;
+ background:#251438;
+ border:1px solid #71469a;
+ border-radius:10px;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+#backgroundUpload{display:none}
+
+.preview-title{
+ color:#d4a0ff;
+ font-size:12px;
+ font-weight:bold;
+ margin-top:18px;
+}
+
+.background-preview{
+ width:100%;
+ height:145px;
+ margin-top:9px;
+ border-radius:12px;
+ border:2px solid #71469a;
+ background:linear-gradient(135deg,#160725,#8138c6);
+ background-size:cover;
+ background-position:center;
+}
+
+.bg-help{
+ color:#a98cc4;
+ font-size:11px;
+ line-height:1.5;
 }
 </style>
 </head>
@@ -150,56 +196,72 @@ input{
  </div>
 
  <div class="settings-card">
-
   <h2>⚙️ MY ROOM</h2>
 
   <p class="description">
    Customize your personal TUYAW room.
   </p>
 
-  <label class="field-title" for="roomNameInput">
-   ROOM NAME
-  </label>
+  <label class="field-title" for="roomNameInput">ROOM NAME</label>
+  <input id="roomNameInput" type="text" maxlength="30"
+   placeholder="Enter your room name">
 
-  <input
-   id="roomNameInput"
-   type="text"
-   maxlength="30"
-   placeholder="Enter your room name"
-  >
   <div style="margin-top:20px;">
- <label class="field-title" for="roomPasswordInput">
-  🔐 ROOM PASSWORD
- </label>
-
- <input
-  id="roomPasswordInput"
-  type="password"
-  maxlength="30"
-  placeholder="Set room password (optional)"
- >
- <p style="color:#a98cc4;font-size:11px;">
-  Leave blank if you want your room to be public.
- </p>
+   <label class="field-title" for="roomPasswordInput">
+    🔐 ROOM PASSWORD
+   </label>
+   <input id="roomPasswordInput" type="password"
+    maxlength="30" placeholder="Set room password (optional)">
+   <p class="bg-help">
+    Leave blank if you want your room to be public.
+   </p>
   </div>
-  
- <div style="margin-top:20px;">
- <label class="field-title" for="seatCount">
-  🎤 NUMBER OF SEATS
- </label>
 
- <select id="seatCount"
-  style="width:100%;padding:13px;border-radius:9px;
-  background:#10091a;color:white;border:1px solid #71469a;
-  font-size:15px;">
+  <div style="margin-top:20px;">
+   <label class="field-title" for="seatCount">
+    🎤 NUMBER OF SEATS
+   </label>
+   <select id="seatCount">
+    <option value="8">8 SEATS</option>
+    <option value="10">10 SEATS</option>
+    <option value="12">12 SEATS</option>
+    <option value="18">18 SEATS</option>
+   </select>
+  </div>
 
-  <option value="8">8 SEATS</option>
-  <option value="10">10 SEATS</option>
-  <option value="12">12 SEATS</option>
-  <option value="18">18 SEATS</option>
- </select>
- </div>
-  
+  <div class="background-section">
+   <label class="field-title">🎨 CHANGE ROOM BACKGROUND</label>
+   <p class="bg-help">
+    Choose a design or upload your own background.
+   </p>
+
+   <div class="background-options">
+    <button type="button" class="bg-option bg-purple"
+     data-bg="purple"><span>NEON PURPLE</span></button>
+
+    <button type="button" class="bg-option bg-blue"
+     data-bg="blue"><span>OCEAN BLUE</span></button>
+
+    <button type="button" class="bg-option bg-pink"
+     data-bg="pink"><span>VIOLET PINK</span></button>
+
+    <button type="button" class="bg-option bg-dark"
+     data-bg="dark"><span>DARK NIGHT</span></button>
+   </div>
+
+   <label class="upload-btn" for="backgroundUpload">
+    📁 UPLOAD BACKGROUND IMAGE
+   </label>
+   <input id="backgroundUpload" type="file" accept="image/*">
+
+   <div class="preview-title">BACKGROUND PREVIEW</div>
+   <div id="backgroundPreview" class="background-preview"></div>
+
+   <p class="bg-help">
+    Your selected background will be saved in this browser.
+   </p>
+  </div>
+
   <div class="room-id">
    ROOM ID
    <strong id="roomId">TUYAW-0001</strong>
@@ -209,21 +271,19 @@ input{
    ROOM HOST: <strong id="hostName">PLAYER</strong>
   </div>
 
-  <button class="save" onclick="saveRoomName()">
+  <button class="save" onclick="saveRoomSettings()">
    SAVE ROOM SETTINGS
   </button>
 
   <a href="rooms.html" class="back-room">
    BACK TO MY ROOM
   </a>
-
  </div>
 
  <div class="notice">
   TUYAW ROOM SETTINGS<br>
-  Your room name is saved in this browser.
+  Your settings are saved in this browser.
  </div>
-
 </div>
 
 <script>
@@ -237,28 +297,102 @@ function getSavedValue(key,fallback){
 }
 
 const input=document.getElementById("roomNameInput");
- const passwordInput =
- document.getElementById("roomPasswordInput");
+const passwordInput=document.getElementById("roomPasswordInput");
+const seatCount=document.getElementById("seatCount");
+const upload=document.getElementById("backgroundUpload");
+const preview=document.getElementById("backgroundPreview");
 
- const seatCount =
- document.getElementById("seatCount");
+const backgrounds={
+ purple:"linear-gradient(135deg,#160725,#8138c6)",
+ blue:"linear-gradient(135deg,#071a35,#247bd1)",
+ pink:"linear-gradient(135deg,#40102f,#d65caa)",
+ dark:"linear-gradient(135deg,#050505,#45404d)"
+};
 
-seatCount.value =
- localStorage.getItem("tuyaw_seat_count") || "8";
+let selectedBackground =
+ localStorage.getItem("tuyaw_room_background") || "purple";
 
-passwordInput.value =
- localStorage.getItem("tuyaw_room_password") || "";
+let uploadedBackground =
+ localStorage.getItem("tuyaw_custom_background") || "";
 
-input.value=
- localStorage.getItem("tuyaw_room_name") || "MY ROOM";
+seatCount.value=localStorage.getItem("tuyaw_seat_count") || "8";
+passwordInput.value=localStorage.getItem("tuyaw_room_password") || "";
+input.value=localStorage.getItem("tuyaw_room_name") || "MY ROOM";
 
 document.getElementById("roomId").textContent =
  localStorage.getItem("tuyaw_room_id") || "TUYAW-0001";
 
-document.getElementById("hostName").textContent=
+document.getElementById("hostName").textContent =
  getSavedValue("tuyaw_name","PLAYER NAME");
 
-function saveRoomName(){
+function updatePreview(){
+ document.querySelectorAll(".bg-option").forEach(button=>{
+  button.classList.toggle(
+   "selected",
+   button.dataset.bg===selectedBackground && !uploadedBackground
+  );
+ });
+
+ if(uploadedBackground){
+  preview.style.backgroundImage =
+   `url("${uploadedBackground}")`;
+ }else{
+  preview.style.backgroundImage =
+   backgrounds[selectedBackground] || backgrounds.purple;
+ }
+}
+
+document.querySelectorAll(".bg-option").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedBackground=button.dataset.bg;
+  uploadedBackground="";
+  updatePreview();
+ });
+});
+
+upload.addEventListener("change",()=>{
+ const file=upload.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image file.");
+  upload.value="";
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  const img=new Image();
+
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   const maxSize=1000;
+   const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+
+   const ctx=canvas.getContext("2d");
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+   uploadedBackground=canvas.toDataURL("image/jpeg",0.75);
+   updatePreview();
+  };
+
+  img.onerror=()=>{
+   alert("Unable to read this image.");
+  };
+
+  img.src=reader.result;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+updatePreview();
+
+function saveRoomSettings(){
  const name=input.value.trim();
  const password=passwordInput.value;
 
@@ -267,21 +401,23 @@ function saveRoomName(){
   return;
  }
 
- localStorage.setItem("tuyaw_room_name",name);
+ try{
+  localStorage.setItem("tuyaw_room_name",name);
+  localStorage.setItem("tuyaw_room_password",password);
+  localStorage.setItem("tuyaw_seat_count",seatCount.value);
+  localStorage.setItem("tuyaw_room_background",selectedBackground);
 
- localStorage.setItem(
-  "tuyaw_room_password",
-  password
- );
- 
-localStorage.setItem(
- "tuyaw_seat_count",
- seatCount.value
-);
- 
- alert("Room name and password successfully saved!");
+  if(uploadedBackground){
+   localStorage.setItem("tuyaw_custom_background",uploadedBackground);
+  }else{
+   localStorage.removeItem("tuyaw_custom_background");
+  }
+
+  alert("Room settings successfully saved!");
+ }catch(e){
+  alert("Storage is full. Please choose a smaller image.");
+ }
 }
 </script>
- 
 </body>
- </html>
+</html>
