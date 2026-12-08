@@ -7,7 +7,45 @@
   <meta name="theme-color" content="#000000">
   <title>TUYAW - Game Hub</title>
   <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .myday-section{
+      margin:25px 16px;
+      padding:20px;
+      border:1px solid #8b35d6;
+      border-radius:18px;
+      background:linear-gradient(135deg,#211033,#10091a);
+      box-shadow:0 0 18px #8b35d633;
+    }
+
+    .myday-section h2{
+      color:#d4a0ff;
+      margin:0 0 8px;
+    }
+
+    .myday-section p{
+      color:#c4afd5;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .myday-btn{
+      display:block;
+      width:100%;
+      margin-top:14px;
+      padding:14px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(135deg,#7615c9,#b44cff);
+      color:white;
+      font-weight:bold;
+      font-size:15px;
+      text-align:center;
+      text-decoration:none;
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -28,6 +66,18 @@
     <h1>PLAY. COMPETE.<br><span>CONNECT.</span></h1>
     <p>Discover games, challenge friends and enjoy the fun.</p>
     <button class="primary-btn" onclick="scrollToGames()">EXPLORE GAMES →</button>
+  </section>
+
+  <!-- MY DAY -->
+  <section class="myday-section">
+    <h2>✨ MY DAY</h2>
+    <p>
+      Share your moments with the TUYAW community.
+      Post photos, videos, or simple notes.
+    </p>
+    <a href="my-day.html" class="myday-btn">
+      ➕ OPEN MY DAY
+    </a>
   </section>
 
   <section class="stats">
@@ -89,5 +139,4 @@
 
 <script src="js/app.js"></script>
 </body>
-                                 </html>
-  
+</html>
