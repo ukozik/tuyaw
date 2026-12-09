@@ -271,7 +271,42 @@ const rankTargets={
   3:400,
   4:650
 };
+function isRankBlocked(x,y){
+  if(!rankMode)return false;
 
+  // LEVEL 3: harang sa buong taas at baba
+  if(rankLevel===3 && (y===0 || y===cells-1)){
+    return true;
+  }
+
+  // LEVEL 4: malaking H sa gitna
+  if(rankLevel===4){
+    const vertical=(x===14 || x===15) && y>=10 && y<=19;
+    const horizontal=(y===14 || y===15) && x>=10 && x<=19;
+    return vertical || horizontal;
+  }
+
+  return false;
+}
+
+function rankMove(head){
+  if(!rankMode || rankLevel===1 || rankLevel===4){
+    return {
+      x:(head.x+cells)%cells,
+      y:(head.y+cells)%cells
+    };
+  }
+
+  if(rankLevel===3){
+    return {
+      x:(head.x+cells)%cells,
+      y:head.y
+    };
+  }
+
+  // LEVEL 2: walang wall passing
+  return head;
+  }
 function freshSnake(x,y,dir){
   return {body:[{x,y},{x:x-dir.x,y:y-dir.y},{x:x-dir.x*2,y:y-dir.y*2}],
     dir:{...dir},next:{...dir},score:0,alive:true};
@@ -296,14 +331,19 @@ function resetGame(){
 
   food={x:15,y:15};
 
-  document.querySelectorAll(".seat").forEach((seat,i)=>{
-    seat.style.display=i<playerCount?"flex":"none";
-  });
+  if(rankMode){
+    rankLevel=1;
+    rankScore=0;
+    snakes[0].score=0;
+  }
 
+  placeFood();
   updateScores();
   draw();
 
-  document.getElementById("gameStatus").textContent="ROOM WAITING";
+  document.getElementById("gameStatus").textContent=
+    rankMode?"🏆 RANK MODE · LEVEL 1":"ROOM WAITING";
+
   document.getElementById("timer").textContent="00:00";
 }
 
@@ -338,14 +378,26 @@ function updateScores(){
   });
 }
 
-
 function placeFood(){
-  let p;
-  do{
-    p={x:Math.floor(Math.random()*cells),y:Math.floor(Math.random()*cells)};
-  }while(snakes.some(s=>s.body.some(b=>b.x===p.x&&b.y===p.y)));
-  food=p;
+  const empty=[];
+
+  for(let y=0;y<cells;y++){
+    for(let x=0;x<cells;x++){
+      if(isRankBlocked(x,y))continue;
+
+      const occupied=snakes.some(s=>
+        s.body.some(b=>b.x===x&&b.y===y)
+      );
+
+      if(!occupied)empty.push({x,y});
+    }
+  }
+
+  if(empty.length===0)return;
+
+  food=empty[Math.floor(Math.random()*empty.length)];
 }
+
 function startGame(){
   if(running)return;
   if(snakes.every(s=>!s.alive))resetGame();
@@ -359,7 +411,30 @@ function startGame(){
       String(seconds%60).padStart(2,"0");
   },1000);
 }
+function advanceRank(){
+  if(rankLevel>=4){
+    clearInterval(loop);
+    clearInterval(clock);
+    running=false;
 
+    document.getElementById("gameStatus").textContent=
+      "🏆 RANK COMPLETE! SCORE: "+rankScore;
+    return;
+  }
+
+  rankLevel++;
+
+  // Bagong snake position sa bawat level
+  snakes[0]=freshSnake(5,5,{x:1,y:0});
+  snakes[0].score=rankScore;
+
+  placeFood();
+  updateScores();
+  draw();
+
+  document.getElementById("gameStatus").textContent=
+    "🏆 LEVEL "+rankLevel+" · TARGET "+rankTargets[rankLevel];
+  }
 function tick(){
   snakes.forEach((s,i)=>{
     if(!s.alive)return;
