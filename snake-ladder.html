@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041b35">
+<title>TUYAW Snake & Ladder</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:linear-gradient(145deg,#041b35,#073b66,#087ca7);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.menu{
+  width:100%;
+  max-width:430px;
+  text-align:center;
+  background:#08213d;
+  border:1px solid #36b9e8;
+  border-radius:22px;
+  padding:25px 18px;
+  box-shadow:0 0 25px #087ca766;
+}
+.logo{font-size:65px}
+h1{color:#9be4ff;margin:8px 0}
+.subtitle{color:#b8eaff}
+.mode{
+  width:100%;
+  padding:20px;
+  margin-top:15px;
+  border-radius:15px;
+  border:1px solid #36b9e8;
+  background:linear-gradient(135deg,#087ca7,#075477);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.mode small{
+  display:block;
+  margin-top:7px;
+  font-size:12px;
+  font-weight:normal;
+  color:#d5efff;
+}
+.back{
+  display:block;
+  margin-top:20px;
+  color:#9be4ff;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+<main class="menu">
+  <div class="logo">🐍🪜</div>
+  <h1>TUYAW SNAKE & LADDER</h1>
+  <p class="subtitle">Roll the dice. Climb the ladders. Avoid the snakes!</p>
+
+  <button class="mode" onclick="chooseMode('solo')">
+    👤 SOLO MODE
+    <small>Play against the computer</small>
+  </button>
+
+  <button class="mode" onclick="chooseMode('multi')">
+    👥 MULTIPLAYER
+    <small>Play with 2–4 players online</small>
+  </button>
+
+  <a class="back" href="index.html">← Back to TUYAW Hub</a>
+</main>
+
+<script>
+function chooseMode(mode){
+  if(mode==="solo"){
+    alert("Solo Mode selected!");
+  }else{
+    alert("Multiplayer selected!");
+  }
+}
+</script>
+</body>
+      </html>
+  
