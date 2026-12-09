@@ -188,26 +188,28 @@ body{
 
 <body>
 <header>
-  <div class="message-categories">
-    <div class="category-box">
-      <div class="category-icon">📢</div>
-      <span>SYSTEM MESSAGE</span>
-    </div>
+<div class="message-categories">
+  <button class="category-box active" onclick="openCategory('system',this)">
+    <div class="category-icon">📢</div>
+    <span>SYSTEM MESSAGE</span>
+  </button>
 
-    <div class="category-box">
-      <div class="category-icon">🎁</div>
-      <span>ACTIVITY REWARDS</span>
-    </div>
+  <button class="category-box" onclick="openCategory('rewards',this)">
+    <div class="category-icon">🎁</div>
+    <span>ACTIVITY REWARDS</span>
+  </button>
 
-    <div class="category-box">
-      <div class="category-icon">🛟</div>
-      <span>ACTIVITY HELPER</span>
-    </div>
+  <button class="category-box" onclick="openCategory('helper',this)">
+    <div class="category-icon">🛟</div>
+    <span>ACTIVITY HELPER</span>
+  </button>
 
-    <div class="category-box">
-      <div class="category-icon">🤖</div>
-      <span>ASSISTANT</span>
-    </div>
+  <button class="category-box" onclick="openCategory('assistant',this)">
+    <div class="category-icon">🤖</div>
+    <span>ASSISTANT</span>
+  </button>
+</div>
+
   </div>
 </header>
 
