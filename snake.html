@@ -384,6 +384,14 @@ function updateScores(){
       score.textContent="Score: "+s.score+(s.alive?"":" · OUT");
     }
   });
+
+  const rankDisplay=document.getElementById("rankScoreDisplay");
+
+  if(rankDisplay){
+    rankDisplay.textContent=rankMode
+      ? "LEVEL "+rankLevel+" · SCORE "+rankScore+"/"+rankTargets[rankLevel]
+      : "Score: "+(snakes[0]?.score||0);
+  }
 }
 
 function placeFood(){
