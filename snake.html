@@ -127,6 +127,32 @@ button:active{background:#1688b8}
     inset 0 0 15px #36b9e833;
          }
   
+.mode-menu{
+  background:linear-gradient(145deg,#08051b,#102b48);
+  border:2px solid #8b35d6;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:15px;
+  text-align:center;
+  box-shadow:0 0 18px #8b35d666;
+}
+.mode-menu h2{color:#9be4ff;font-size:18px}
+.mode-buttons{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+.mode-buttons button{
+  background:linear-gradient(135deg,#7615c9,#087ca7);
+  border:1px solid #b44cff;
+  padding:15px 8px;
+  border-radius:12px;
+  color:white;
+}
+.arena,.players{display:none}
+body.mode-selected .arena,
+body.mode-selected .players{display:block}
+  
 </style>
 </head>
 <body>
@@ -136,15 +162,16 @@ button:active{background:#1688b8}
   <div class="sub">ONE ARENA · FOUR PLAYERS</div>
 </header>
 
+
 <div class="mode-menu" id="modeMenu">
-  <h2>🚀 SELECT PLAYER MODE</h2>
+  <h2>🚀 SELECT GAME MODE</h2>
   <div class="mode-buttons">
-    <button onclick="selectPlayers(1)">1 PLAYER</button>
-    <button onclick="selectPlayers(2)">2 PLAYERS</button>
-    <button onclick="selectPlayers(3)">3 PLAYERS</button>
-    <button onclick="selectPlayers(4)">4 PLAYERS</button>
+    <button onclick="selectPlayers(1)">🐍 SINGLE PLAYER</button>
+    <button onclick="selectPlayers(2)">⚔️ 1 VS 1</button>
+    <button onclick="selectPlayers(4)">👥 MULTIPLAYER</button>
   </div>
 </div>
+
   
 <div class="arena">
   <div class="info">
@@ -189,25 +216,60 @@ const ctx=canvas.getContext("2d");
 const cell=20, cells=30;
 const colors=["#a855f7","#36b9e8","#22c55e","#facc15"];
 let snakes,food,running=false,loop=null,seconds=0,clock=null;
+let playerCount=0;
 
 function freshSnake(x,y,dir){
   return {body:[{x,y},{x:x-dir.x,y:y-dir.y},{x:x-dir.x*2,y:y-dir.y*2}],
     dir:{...dir},next:{...dir},score:0,alive:true};
 }
+
 function resetGame(){
-  clearInterval(loop);clearInterval(clock);
-  running=false;seconds=0;
-  snakes=[
-    freshSnake(5,5,{x:1,y:0}),
-    freshSnake(24,5,{x:-1,y:0}),
-    freshSnake(5,24,{x:1,y:0}),
-    freshSnake(24,24,{x:-1,y:0})
+  clearInterval(loop);
+  clearInterval(clock);
+  running=false;
+  seconds=0;
+
+  const starts=[
+    [5,5,{x:1,y:0}],
+    [24,5,{x:-1,y:0}],
+    [5,24,{x:1,y:0}],
+    [24,24,{x:-1,y:0}]
   ];
+
+  snakes=starts.slice(0,playerCount).map(p=>
+    freshSnake(p[0],p[1],p[2])
+  );
+
   food={x:15,y:15};
-  updateScores();draw();
+
+  document.querySelectorAll(".seat").forEach((seat,i)=>{
+    seat.style.display=i<playerCount?"flex":"none";
+  });
+
+  updateScores();
+  draw();
+
   document.getElementById("gameStatus").textContent="ROOM WAITING";
   document.getElementById("timer").textContent="00:00";
 }
+
+function selectPlayers(count){
+  playerCount=count;
+  document.body.classList.add("mode-selected");
+  document.getElementById("modeMenu").style.display="none";
+
+  resetGame();
+
+  const modeName=count===1
+    ?"SINGLE PLAYER"
+    :count===2
+    ?"1 VS 1"
+    :"MULTIPLAYER";
+
+  document.getElementById("gameStatus").textContent=
+    modeName+" · ROOM WAITING";
+  }
+  
 function updateScores(){
   snakes.forEach((s,i)=>{
     document.getElementById("score"+i).textContent=
