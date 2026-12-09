@@ -468,6 +468,61 @@ function changeMode(){
   draw();
   }
   
+// PLAYER 1 VIRTUAL JOYSTICK
+const joystick = document.getElementById("joystick");
+const knob = document.getElementById("joystickKnob");
+
+let joyActive = false;
+
+function moveJoystick(e) {
+  const rect = joystick.getBoundingClientRect();
+
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  let dx = e.clientX - centerX;
+  let dy = e.clientY - centerY;
+
+  const maxDistance = 30;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  if (distance > maxDistance) {
+    dx = dx / distance * maxDistance;
+    dy = dy / distance * maxDistance;
+  }
+
+  knob.style.left = `calc(50% + ${dx}px)`;
+  knob.style.top = `calc(50% + ${dy}px)`;
+
+  if (Math.max(Math.abs(dx), Math.abs(dy)) > 12) {
+    if (Math.abs(dx) > Math.abs(dy)) {
+      turn(0, dx > 0 ? 1 : -1, 0);
+    } else {
+      turn(0, 0, dy > 0 ? 1 : -1);
+    }
+  }
+}
+
+joystick.addEventListener("pointerdown", e => {
+  joyActive = true;
+  joystick.setPointerCapture(e.pointerId);
+  moveJoystick(e);
+});
+
+joystick.addEventListener("pointermove", e => {
+  if (joyActive) moveJoystick(e);
+});
+
+function releaseJoystick() {
+  joyActive = false;
+  knob.style.left = "50%";
+  knob.style.top = "50%";
+}
+
+joystick.addEventListener("pointerup", releaseJoystick);
+joystick.addEventListener("pointercancel", releaseJoystick);
+joystick.addEventListener("lostpointercapture", releaseJoystick);
+  }
 </script>
 </body>
 </html>
