@@ -149,10 +149,45 @@ button:active{background:#1688b8}
   border-radius:12px;
   color:white;
 }
-.arena,.players{display:none}
-body.mode-selected .arena,
-body.mode-selected .players{display:block}
-  
+.arena{display:none}
+
+body.mode-selected .arena{
+  display:block;
+}
+
+.joystick-wrap{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  margin:20px auto;
+  gap:8px;
+}
+
+body.mode-selected .joystick-wrap{
+  display:flex;
+}
+
+.joystick-wrap p{
+  color:#9be4ff;
+  font-size:12px;
+  font-weight:bold;
+                             }
+
+  .joystick{
+  width:110px;
+  height:110px;
+  margin-top:10px;
+  border-radius:50%;
+  background:radial-gradient(circle,#123e65,#041323);
+  border:3px solid #36b9e8;
+  box-shadow:0 0 15px #36b9e888,
+             inset 0 0 12px #8b35d666;
+  position:relative;
+  touch-action:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 </style>
 </head>
 <body>
@@ -185,30 +220,13 @@ body.mode-selected .players{display:block}
     <button onclick="changeMode()">↩ CHANGE MODE</button>
   </div>
 </div>
-
-<div class="players">
-  <div class="seat">
-    <div class="snake">🐍</div><h3>PLAYER 1</h3>
-    <div class="score" id="score0">Score: 0</div>
-    <div class="status">SEAT 1 · LOCAL PREVIEW</div>
+<div class="joystick-wrap">
+  <div class="joystick" id="joystick">
+    <div class="joystick-knob" id="joystickKnob"></div>
   </div>
-  <div class="seat">
-    <div class="snake">🐍</div><h3>PLAYER 2</h3>
-    <div class="score" id="score1">Score: 0</div>
-    <div class="status">SEAT 2 · LOCAL PREVIEW</div>
-  </div>
-  <div class="seat">
-    <div class="snake">🐍</div><h3>PLAYER 3</h3>
-    <div class="score" id="score2">Score: 0</div>
-    <div class="status">SEAT 3 · LOCAL PREVIEW</div>
-  </div>
-  <div class="seat">
-    <div class="snake">🐍</div><h3>PLAYER 4</h3>
-    <div class="score" id="score3">Score: 0</div>
-    <div class="status">SEAT 4 · LOCAL PREVIEW</div>
-  </div>
+  <p>DRAG TO CONTROL</p>
 </div>
-
+  
 <p class="note">This is a local preview. Online room syncing will be connected next.</p>
 
 <script>
@@ -271,7 +289,6 @@ function selectPlayers(count){
     modeName+" · ROOM WAITING";
   }
   
-
 function updateScores(){
   snakes.forEach((s,i)=>{
     const score=document.getElementById("score"+i);
@@ -280,6 +297,7 @@ function updateScores(){
     }
   });
 }
+
 
 function placeFood(){
   let p;
