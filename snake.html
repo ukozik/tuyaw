@@ -182,6 +182,7 @@ body.mode-selected .players{display:block}
   <div class="controls">
     <button onclick="startGame()">▶ START GAME</button>
     <button onclick="resetGame()">↻ RESET</button>
+    <button onclick="changeMode()">↩ CHANGE MODE</button>
   </div>
 </div>
 
@@ -270,12 +271,16 @@ function selectPlayers(count){
     modeName+" · ROOM WAITING";
   }
   
+
 function updateScores(){
   snakes.forEach((s,i)=>{
-    document.getElementById("score"+i).textContent=
-      "Score: "+s.score+(s.alive?"":" · OUT");
+    const score=document.getElementById("score"+i);
+    if(score){
+      score.textContent="Score: "+s.score+(s.alive?"":" · OUT");
+    }
   });
 }
+
 function placeFood(){
   let p;
   do{
@@ -407,6 +412,19 @@ canvas.addEventListener("touchend",e=>{
     turn(0,0,dy>0?1:-1);
   }
 },{passive:true});
+  }
+function changeMode(){
+  clearInterval(loop);
+  clearInterval(clock);
+  running=false;
+  playerCount=0;
+
+  document.body.classList.remove("mode-selected");
+  document.getElementById("modeMenu").style.display="block";
+  document.getElementById("gameStatus").textContent="SELECT GAME MODE";
+
+  draw();
+  }
   
 </script>
 </body>
