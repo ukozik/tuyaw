@@ -156,6 +156,9 @@ button,
        style="text-decoration:none;">🏠</a>
   </div>
 </header>
+  
+  <main>
+<div id="homeView">
 
 <!-- HOME CATEGORY TABS -->
 <div class="home-tabs" id="homeTabs">
@@ -194,7 +197,9 @@ button,
   <p>Stay updated with the latest TUYAW community news and notices.</p>
   <button onclick="showMessage('ANNOUNCEMENTS coming soon!')">VIEW UPDATES →</button>
     </section>
-  
+</div>
+
+    <div id="gamesView" style="display:none;">
   <section class="stats">
     <div class="stat-card">
       <span>🎮</span><h2>04</h2><p>Games planned</p>
@@ -247,19 +252,19 @@ button,
     <p>Enter the arena. Four seats. One snake battle!</p>
     <button onclick="location.href='snake.html'">PLAY NOW →</button>
   </div>
-</div>
+    </div>
   </section>
 </main>
 
 
 <nav class="bottom-nav">
-  <a href="index.html" class="active">
-    🏠<span>Home</span>
-  </a>
+ <a href="#" class="active" id="homeNav" onclick="showHome();return false;">
+  🏠<span>Home</span>
+</a>
 
-  <a href="#games">
-    🎮<span>Games</span>
-  </a>
+<a href="#" id="gamesNav" onclick="showGames();return false;">
+  🎮<span>Games</span>
+</a>
 
   <a href="my-day.html">
     ✨<span>My Day</span>
@@ -328,6 +333,21 @@ homeTabArea.addEventListener("touchend",event=>{
     activateHomeTab(names[next]);
   }
 },{passive:true});
+   function showHome(){
+  document.getElementById("homeView").style.display="block";
+  document.getElementById("gamesView").style.display="none";
+
+  document.getElementById("homeNav").classList.add("active");
+  document.getElementById("gamesNav").classList.remove("active");
+}
+
+function showGames(){
+  document.getElementById("homeView").style.display="none";
+  document.getElementById("gamesView").style.display="block";
+
+  document.getElementById("homeNav").classList.remove("active");
+  document.getElementById("gamesNav").classList.add("active");
+   }
 </script>
 </body>
 </html>
