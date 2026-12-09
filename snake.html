@@ -345,7 +345,7 @@ function startGame(){
 }
 
 function tick(){
-  snakes.forEach((s)=>{
+  snakes.forEach((s,i)=>{
     if(!s.alive)return;
 
     s.dir={...s.next};
@@ -355,10 +355,11 @@ function tick(){
       y:(s.body[0].y+s.dir.y+cells)%cells
     };
 
-    const hitSelf=s.body.some((b,i)=>
-      i>0&&b.x===head.x&&b.y===head.y
+    const hitSelf=s.body.some((b,j)=>
+      j>0&&b.x===head.x&&b.y===head.y
     );
 
+    // Banggaan sa buhay na kalaban
     const hitOther=snakes.some(other=>
       other!==s&&other.alive&&
       other.body.some(b=>b.x===head.x&&b.y===head.y)
@@ -369,12 +370,39 @@ function tick(){
       return;
     }
 
+    // Kainin ang katawan ng patay na kalaban
+    let ateCorpse=false;
+
+    if(playerCount>=2){
+      for(let j=0;j<snakes.length;j++){
+        const corpse=snakes[j];
+
+        if(corpse===s||corpse.alive)continue;
+
+        const bodyIndex=corpse.body.findIndex(b=>
+          b.x===head.x&&b.y===head.y
+        );
+
+        if(bodyIndex!==-1){
+          corpse.body.splice(bodyIndex,1);
+          ateCorpse=true;
+          s.score+=10;
+          break;
+        }
+      }
+    }
+
     s.body.unshift(head);
 
-    if(head.x===food.x&&head.y===food.y){
+    const ateFood=head.x===food.x&&head.y===food.y;
+
+    if(ateFood){
       s.score+=10;
       placeFood();
-    }else{
+    }
+
+    // Huwag alisin ang buntot kapag may nakain
+    if(!ateFood&&!ateCorpse){
       s.body.pop();
     }
   });
@@ -392,22 +420,50 @@ function tick(){
 
 function draw(){
   ctx.clearRect(0,0,600,600);
-  ctx.strokeStyle="#12324b";ctx.lineWidth=1;
+
+  ctx.strokeStyle="#12324b";
+  ctx.lineWidth=1;
+
   for(let i=0;i<=cells;i++){
-    ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,600);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(600,i*cell);ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(i*cell,0);
+    ctx.lineTo(i*cell,600);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0,i*cell);
+    ctx.lineTo(600,i*cell);
+    ctx.stroke();
   }
+
+  // Normal food
   ctx.fillStyle="#ff4bd8";
-  ctx.shadowColor="#ff4bd8";ctx.shadowBlur=16;
-  ctx.beginPath();ctx.arc(food.x*cell+10,food.y*cell+10,7,0,Math.PI*2);ctx.fill();
+  ctx.shadowColor="#ff4bd8";
+  ctx.shadowBlur=16;
+  ctx.beginPath();
+  ctx.arc(food.x*cell+10,food.y*cell+10,7,0,Math.PI*2);
+  ctx.fill();
   ctx.shadowBlur=0;
+
+  // Snakes at kanilang mga katawan
   snakes.forEach((s,i)=>{
     s.body.forEach((b,j)=>{
-      ctx.fillStyle=colors[i];ctx.shadowColor=colors[i];
-      ctx.shadowBlur=j===0?14:5;
-      ctx.fillRect(b.x*cell+2,b.y*cell+2,16,16);
+      ctx.globalAlpha=s.alive?1:0.35;
+
+      ctx.fillStyle=colors[i];
+      ctx.shadowColor=colors[i];
+      ctx.shadowBlur=s.alive&&j===0?14:5;
+
+      ctx.fillRect(
+        b.x*cell+2,
+        b.y*cell+2,
+        16,
+        16
+      );
     });
   });
+
+  ctx.globalAlpha=1;
   ctx.shadowBlur=0;
 }
 function turn(i,dx,dy){
