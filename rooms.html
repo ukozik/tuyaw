@@ -336,7 +336,23 @@ body{
   border-color:#8138C6 !important;
   box-shadow:0 0 0 2px #EADCF7;
 }
- 
+ .gifts-panel{
+  background:#08213d;
+  border:1px solid #36b9e8;
+  border-radius:12px;
+  padding:15px;
+  color:white;
+  margin-top:10px;
+}
+
+.gifts-panel button{
+  background:#087ca7;
+  color:white;
+  border:1px solid #36b9e8;
+  border-radius:10px;
+  padding:10px;
+  margin:4px;
+ }
 </style>
 </head>
 
@@ -390,8 +406,21 @@ body{
     <button class="toolbar-btn" onclick="toggleGames()">
       🕹️
     </button>
-  </div>
 
+    <button class="toolbar-btn" onclick="toggleGifts()">
+      🎁
+    </button>
+  </div>
+ 
+<div id="giftsPanel" class="gifts-panel" style="display:none;">
+  <h3>🎁 VIRTUAL GIFTS</h3>
+
+  <button onclick="sendGift('🌹')">🌹 Rose</button>
+  <button onclick="sendGift('❤️')">❤️ Heart</button>
+  <button onclick="sendGift('💎')">💎 Diamond</button>
+  <button onclick="sendGift('👑')">👑 Crown</button>
+</div>
+ 
   <div class="notice">
     TUYAW ROOM DEMO<br>
     Seats and chat currently work on this browser only.
@@ -711,7 +740,16 @@ if(savedRoomBackground){
     roomBackgrounds[savedBackgroundType] ||
     roomBackgrounds.purple;
 }
- 
+ function toggleGifts(){
+  const panel=document.getElementById("giftsPanel");
+
+  panel.style.display=
+    panel.style.display==="none"?"block":"none";
+}
+
+function sendGift(gift){
+  alert("You selected virtual gift: "+gift);
+  }
 </script>
 
 
