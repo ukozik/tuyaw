@@ -261,6 +261,17 @@ const colors=["#a855f7","#36b9e8","#22c55e","#facc15"];
 let snakes,food,running=false,loop=null,seconds=0,clock=null;
 let playerCount=0;
 
+let rankMode=false;
+let rankLevel=1;
+let rankScore=0;
+
+const rankTargets={
+  1:100,
+  2:250,
+  3:400,
+  4:650
+};
+
 function freshSnake(x,y,dir){
   return {body:[{x,y},{x:x-dir.x,y:y-dir.y},{x:x-dir.x*2,y:y-dir.y*2}],
     dir:{...dir},next:{...dir},score:0,alive:true};
