@@ -355,9 +355,9 @@ function tick(){
       y:(s.body[0].y+s.dir.y+cells)%cells
     };
 
-    const hitSelf=s.body.some((b,j)=>
-      j>0&&b.x===head.x&&b.y===head.y
-    );
+    const hitSelf=playerCount!==4&&s.body.some((b,j)=>
+  j>0&&b.x===head.x&&b.y===head.y
+);
 
     // Banggaan sa buhay na kalaban
     const hitOther=snakes.some(other=>
