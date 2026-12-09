@@ -145,7 +145,44 @@ header{
   padding:35px 15px;
   color:#777;
   }
+body{
+  padding-bottom:85px;
+}
 
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:#ffffff;
+  border-top:1px solid #e5e5e5;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:1000;
+}
+
+.bottom-nav a{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#777;
+  text-decoration:none;
+  font-size:21px;
+}
+
+.bottom-nav a span{
+  font-size:10px;
+}
+
+.bottom-nav a.active{
+  color:#087ca7;
+  font-weight:bold;
+ }
 </style>
 </head>
 
@@ -191,6 +228,26 @@ header{
     </div>
   </section>
 </main>
+<nav class="bottom-nav">
+  <a href="index.html">
+    🏠<span>Home</span>
+  </a>
 
+  <a href="index.html#games">
+    🎮<span>Games</span>
+  </a>
+
+  <a href="my-day.html">
+    ✨<span>My Day</span>
+  </a>
+
+  <a href="messages.html" class="active">
+    💬<span>Messages</span>
+  </a>
+
+  <a href="profile.html">
+    👤<span>Profile</span>
+  </a>
+</nav>
 </body>
 </html>
