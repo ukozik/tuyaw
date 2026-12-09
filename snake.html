@@ -348,6 +348,7 @@ function resetGame(){
 }
 
 function selectPlayers(count){
+  rankMode=false;
   playerCount=count;
   document.body.classList.add("mode-selected");
   document.getElementById("modeMenu").style.display="none";
@@ -364,11 +365,17 @@ function selectPlayers(count){
     modeName+" · ROOM WAITING";
   }
   function selectRankMode(){
-  selectPlayers(1);
+  rankMode=true;
+  playerCount=1;
+
+  document.body.classList.add("mode-selected");
+  document.getElementById("modeMenu").style.display="none";
+
+  resetGame();
 
   document.getElementById("gameStatus").textContent=
-    "🏆 RANK MODE · SOLO CHALLENGE";
-  }
+    "🏆 RANK MODE · LEVEL 1 · TARGET 100";
+}
 function updateScores(){
   snakes.forEach((s,i)=>{
     const score=document.getElementById("score"+i);
@@ -441,16 +448,46 @@ function tick(){
 
     s.dir={...s.next};
 
-    const head={
-      x:(s.body[0].x+s.dir.x+cells)%cells,
-      y:(s.body[0].y+s.dir.y+cells)%cells
+    let head={
+      x:s.body[0].x+s.dir.x,
+      y:s.body[0].y+s.dir.y
     };
 
-    const hitSelf=playerCount!==4&&s.body.some((b,j)=>
-  j>0&&b.x===head.x&&b.y===head.y
-);
+    if(rankMode){
+      // Level 1 at 4: wrap all sides
+      // Level 3: wrap left and right only
+      head=rankMove(head);
 
-    // Banggaan sa buhay na kalaban
+      // Level 2: wall collision
+      if(rankLevel===2 &&
+        (head.x<0||head.x>=cells||head.y<0||head.y>=cells)){
+        s.alive=false;
+        return;
+      }
+
+      // Level 3: top and bottom barriers
+      if(rankLevel===3 &&
+        (head.y<=0||head.y>=cells-1)){
+        s.alive=false;
+        return;
+      }
+
+      // H obstacle in Level 4
+      if(isRankBlocked(head.x,head.y)){
+        s.alive=false;
+        return;
+      }
+    }else{
+      head={
+        x:(head.x+cells)%cells,
+        y:(head.y+cells)%cells
+      };
+    }
+
+    const hitSelf=playerCount!==4&&s.body.some((b,j)=>
+      j>0&&b.x===head.x&&b.y===head.y
+    );
+
     const hitOther=snakes.some(other=>
       other!==s&&other.alive&&
       other.body.some(b=>b.x===head.x&&b.y===head.y)
@@ -461,13 +498,11 @@ function tick(){
       return;
     }
 
-    // Kainin ang katawan ng patay na kalaban
     let ateCorpse=false;
 
-    if(playerCount>=2){
+    if(!rankMode && playerCount>=2){
       for(let j=0;j<snakes.length;j++){
         const corpse=snakes[j];
-
         if(corpse===s||corpse.alive)continue;
 
         const bodyIndex=corpse.body.findIndex(b=>
@@ -488,11 +523,22 @@ function tick(){
     const ateFood=head.x===food.x&&head.y===food.y;
 
     if(ateFood){
-      s.score+=10;
+      if(rankMode){
+        rankScore++;
+        s.score=rankScore;
+      }else{
+        s.score+=10;
+      }
+
       placeFood();
+
+      if(rankMode && rankScore>=rankTargets[rankLevel]){
+        updateScores();
+        advanceRank();
+        return;
+      }
     }
 
-    // Huwag alisin ang buntot kapag may nakain
     if(!ateFood&&!ateCorpse){
       s.body.pop();
     }
@@ -505,7 +551,11 @@ function tick(){
     clearInterval(loop);
     clearInterval(clock);
     running=false;
-    document.getElementById("gameStatus").textContent="GAME OVER";
+
+    document.getElementById("gameStatus").textContent=
+      rankMode
+        ?"RANK MODE · GAME OVER · SCORE: "+rankScore
+        :"GAME OVER";
   }
 }
 
@@ -526,7 +576,32 @@ function draw(){
     ctx.lineTo(600,i*cell);
     ctx.stroke();
   }
+// Rank Mode board obstacles
+if(rankMode && rankLevel===3){
+  ctx.fillStyle="#ff4b6e";
+  ctx.shadowColor="#ff4b6e";
+  ctx.shadowBlur=12;
 
+  ctx.fillRect(0,0,600,20);
+  ctx.fillRect(0,580,600,20);
+
+  ctx.shadowBlur=0;
+}
+
+if(rankMode && rankLevel===4){
+  ctx.fillStyle="#ff4b6e";
+  ctx.shadowColor="#ff4b6e";
+  ctx.shadowBlur=15;
+
+  // Dalawang patayong bahagi ng H
+  ctx.fillRect(14*cell,10*cell,cell,10*cell);
+  ctx.fillRect(15*cell,10*cell,cell,10*cell);
+
+  // Gitnang tulay ng H
+  ctx.fillRect(10*cell,14*cell,10*cell,2*cell);
+
+  ctx.shadowBlur=0;
+}
   // Normal food
   ctx.fillStyle="#ff4bd8";
   ctx.shadowColor="#ff4bd8";
@@ -614,7 +689,9 @@ function changeMode(){
 
   draw();
   }
-  
+  rankMode=false;
+rankLevel=1;
+rankScore=0;
 // PLAYER 1 VIRTUAL JOYSTICK
 const joystick = document.getElementById("joystick");
 const knob = document.getElementById("joystickKnob");
