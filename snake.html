@@ -224,13 +224,13 @@ body{
 
 <div class="mode-menu" id="modeMenu">
   <h2>🚀 SELECT GAME MODE</h2>
-  <div class="mode-buttons">
-    <button onclick="selectPlayers(1)">🐍 SINGLE PLAYER</button>
-    <button onclick="selectPlayers(2)">⚔️ 1 VS 1</button>
-    <button onclick="selectPlayers(4)">👥 MULTIPLAYER</button>
-  </div>
+<div class="mode-buttons">
+  <button onclick="selectRankMode()">🏆 RANK – BY LEVEL</button>
+  <button onclick="selectPlayers(1)">🐍 SINGLE PLAYER</button>
+  <button onclick="selectPlayers(2)">⚔️ 1 VS 1</button>
+  <button onclick="selectPlayers(4)">👥 MULTIPLAYER</button>
 </div>
-
+</div>
   
 <div class="arena">
   <div class="info">
@@ -312,7 +312,12 @@ function selectPlayers(count){
   document.getElementById("gameStatus").textContent=
     modeName+" · ROOM WAITING";
   }
-  
+  function selectRankMode(){
+  selectPlayers(1);
+
+  document.getElementById("gameStatus").textContent=
+    "🏆 RANK MODE · SOLO CHALLENGE";
+  }
 function updateScores(){
   snakes.forEach((s,i)=>{
     const score=document.getElementById("score"+i);
