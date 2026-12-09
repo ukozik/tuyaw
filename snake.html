@@ -188,6 +188,35 @@ body.mode-selected .joystick-wrap{
   align-items:center;
   justify-content:center;
 }
+  html, body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+
+body{
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  touch-action:pan-x;
+}
+
+.arena{
+  width:100%;
+  max-width:600px;
+}
+
+.joystick-wrap{
+  flex-shrink:0;
+  touch-action:none;
+}
+
+.joystick{
+  touch-action:none;
+}
 </style>
 </head>
 <body>
